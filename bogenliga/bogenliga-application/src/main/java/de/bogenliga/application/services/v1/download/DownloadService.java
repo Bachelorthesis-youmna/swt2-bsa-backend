@@ -327,7 +327,7 @@ public class DownloadService implements ServiceFacade {
     private ResponseEntity<InputStreamResource> generateInputStream(byte[] fileBloB) {
         final Resource resource = new InputStreamResource(new ByteArrayInputStream(fileBloB));
         try {
-            InputStream is = new ByteArrayInputStream(fileBloB);
+            InputStream is = new java.util.zip.GZIPInputStream(new ByteArrayInputStream(fileBloB));
             long r = resource.contentLength();
             return ResponseEntity.ok()
                     .contentLength(r)
