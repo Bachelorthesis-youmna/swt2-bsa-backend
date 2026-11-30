@@ -1,0 +1,11 @@
+{
+  "case_id": "compilation_002",
+  "error_class": "compilation",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java",
+  "root_cause": "Im Import von TransferObject wird der vorhandene Package-Name de.bogenliga.application.common.types durch de.bogenliga.application.common.type ersetzt. Dieses Package existiert nicht, sodass der Import bei der Kompilierung nicht aufgelöst werden kann.",
+  "expected_error": "package de.bogenliga.application.common.type does not exist",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/mapping/TransferObjectMapper.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/UserProvider.java"
+  ]
+}

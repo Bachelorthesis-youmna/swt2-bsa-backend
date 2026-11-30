@@ -1,0 +1,24 @@
+{
+  "case_id": "compilation_002",
+  "error_class": "compilation",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java",
+      "old": "import de.bogenliga.application.common.types.TransferObject;",
+      "new": "import de.bogenliga.application.common.type.TransferObject;",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/mapping/TransferObjectMapper.java",
+      "old": "Marker interface for transfer object mapper.",
+      "new": "Marker interface for transfer object mappers.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/UserProvider.java",
+      "old": "I handle operations with the current user.",
+      "new": "Provides operations for the currently authenticated user.",
+      "role": "harmless"
+    }
+  ]
+}
