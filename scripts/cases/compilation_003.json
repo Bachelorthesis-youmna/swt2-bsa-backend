@@ -1,0 +1,24 @@
+{
+  "case_id": "compilation_003",
+  "error_class": "compilation",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java",
+      "old": "return slug != null && SLUG.matcher(slug).matches();",
+      "new": "return slug != null && SLUG.matcher(slug).matches()",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java",
+      "old": "Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}",
+      "new": "Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/DataObject.java",
+      "old": "Marker interface to transfer component data objects to the consumer.",
+      "new": "Marker interface to transfer component data objects to the external consumer.",
+      "role": "harmless"
+    }
+  ]
+}

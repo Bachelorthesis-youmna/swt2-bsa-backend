@@ -1,0 +1,11 @@
+{
+  "case_id": "compilation_003",
+  "error_class": "compilation",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java",
+  "root_cause": "In der Methode isValid(String slug) wird das abschließende Semikolon der return-Anweisung entfernt. Da eine return-Anweisung in Java mit einem Semikolon abgeschlossen werden muss, soll die Kompilierung mit der Meldung ';' expected scheitern.",
+  "expected_error": "';' expected",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/DataObject.java"
+  ]
+}
