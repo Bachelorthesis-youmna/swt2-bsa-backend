@@ -1,0 +1,11 @@
+{
+  "case_id": "compilation_001",
+  "error_class": "compilation",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java",
+  "root_cause": "Die Methode currentDateTimeUtc() wurde in currentUtcDateTime() umbenannt, ohne die bestehenden Aufrufe anzupassen.",
+  "expected_error": "cannot find symbol: method currentDateTimeUtc()",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/ServiceFacade.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/types/TransferObject.java"
+  ]
+}
