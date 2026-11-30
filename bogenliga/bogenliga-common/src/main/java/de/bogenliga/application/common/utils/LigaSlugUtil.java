@@ -30,6 +30,6 @@ public final class LigaSlugUtil {
     }
 
     public static boolean isValid(String slug) {
-        return slug != null && SLUG.matcher(slug).matches();
+        return slug != null && SLUG.matcher(slug).matches()
     }
 }

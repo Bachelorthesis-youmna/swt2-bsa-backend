@@ -1,0 +1,38 @@
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java
+index 8f107b1a1..ef2d1bcf0 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java
+@@ -5,7 +5,7 @@ import de.bogenliga.application.common.component.types.DataObject;
+ import de.bogenliga.application.common.mapping.TransferObjectMapper;
+ 
+ /**
+- * Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}
++ * Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html">
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/DataObject.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/DataObject.java
+index 6a0aa12bc..abc3e848d 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/DataObject.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/DataObject.java
+@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.types;
+ import de.bogenliga.application.common.types.TransferObject;
+ 
+ /**
+- * Marker interface to transfer component data objects to the consumer.
++ * Marker interface to transfer component data objects to the external consumer.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  * @see <a href="https://www.oracle.com/technetwork/java/transferobject-139757.html">
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java
+index 36323eab5..474468e6f 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java
+@@ -30,6 +30,6 @@ public final class LigaSlugUtil {
+     }
+ 
+     public static boolean isValid(String slug) {
+-        return slug != null && SLUG.matcher(slug).matches();
++        return slug != null && SLUG.matcher(slug).matches()
+     }
+ }

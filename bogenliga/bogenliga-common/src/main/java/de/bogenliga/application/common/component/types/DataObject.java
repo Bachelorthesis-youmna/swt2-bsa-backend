@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.types;
 import de.bogenliga.application.common.types.TransferObject;
 
 /**
- * Marker interface to transfer component data objects to the consumer.
+ * Marker interface to transfer component data objects to the external consumer.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  * @see <a href="https://www.oracle.com/technetwork/java/transferobject-139757.html">
