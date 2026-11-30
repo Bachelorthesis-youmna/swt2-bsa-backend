@@ -24,7 +24,7 @@ public final class DateProvider {
      *
      * @return the current time in UTC.
      */
-    public static OffsetDateTime currentDateTimeUtc() {
+    public static OffsetDateTime currentUtcDateTime() {
         return OffsetDateTime.now(ZoneOffset.UTC);
     }
 
