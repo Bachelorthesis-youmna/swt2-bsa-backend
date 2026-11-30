@@ -1,0 +1,10 @@
+{
+  "case_id": "compilation_001",
+  "project": "swt2-bsa-backend",
+  "branch": "benchmark/compilation_001",
+  "error_class": "compilation",
+  "build_success": false,
+  "build_status": "BUILD FAILURE",
+  "build_command": "mvn -B test -DskipTests",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java"
+}
