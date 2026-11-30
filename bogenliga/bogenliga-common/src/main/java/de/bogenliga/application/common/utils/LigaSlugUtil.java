@@ -30,6 +30,7 @@ public final class LigaSlugUtil {
     }
 
     public static boolean isValid(String slug) {
+        assert slug != null : "slug must not be null";
         return slug != null && SLUG.matcher(slug).matches();
     }
 }

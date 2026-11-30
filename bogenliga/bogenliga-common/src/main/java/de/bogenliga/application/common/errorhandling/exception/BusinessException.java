@@ -4,7 +4,7 @@ import de.bogenliga.application.common.errorhandling.ErrorCode;
 
 /**
  * Fachliche Fehler werden über die Facade durch diese CoreException transportiert.
- * Enthaltenede Exceptions werden als Text übertragen, um keine
+ * Enthaltene Exceptions werden als Text übertragen, um keine
  * Code-Abhängigkeiten im Aufrufer zu erzeugen.
  *
  * @author Alexander Jost

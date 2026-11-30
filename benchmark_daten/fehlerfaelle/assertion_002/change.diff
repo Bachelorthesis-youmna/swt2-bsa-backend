@@ -1,0 +1,38 @@
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/BusinessException.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/BusinessException.java
+index 56355c9ec..b0f9b0ce4 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/BusinessException.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/BusinessException.java
+@@ -4,7 +4,7 @@ import de.bogenliga.application.common.errorhandling.ErrorCode;
+ 
+ /**
+  * Fachliche Fehler werden Ã¼ber die Facade durch diese CoreException transportiert.
+- * Enthaltenede Exceptions werden als Text Ã¼bertragen, um keine
++ * Enthaltene Exceptions werden als Text Ã¼bertragen, um keine
+  * Code-AbhÃ¤ngigkeiten im Aufrufer zu erzeugen.
+  *
+  * @author Alexander Jost
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/TechnicalException.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/TechnicalException.java
+index edcab448b..586aaa86e 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/TechnicalException.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/TechnicalException.java
+@@ -4,7 +4,7 @@ import de.bogenliga.application.common.errorhandling.ErrorCode;
+ 
+ /**
+  * Technische Fehler werden Ã¼ber die Facade durch diese CoreException transportiert.
+- * Enthaltenede Exceptions werden als Text Ã¼bertragen, um keine
++ * Enthaltene Exceptions werden als Text Ã¼bertragen, um keine
+  * Code-AbhÃ¤ngigkeiten im Aufrufer zu erzeugen.
+  *
+  * @author Alexander Jost
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java
+index 36323eab5..d1ee022e0 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java
+@@ -30,6 +30,7 @@ public final class LigaSlugUtil {
+     }
+ 
+     public static boolean isValid(String slug) {
++        assert slug != null : "slug must not be null";
+         return slug != null && SLUG.matcher(slug).matches();
+     }
+ }
