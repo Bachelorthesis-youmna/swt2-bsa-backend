@@ -1,0 +1,14 @@
+{
+  "case_id": "assertion_003",
+  "error_class": "assertion",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java",
+  "test_class": "de.bogenliga.application.common.validation.PreconditionsTest",
+  "test_method": "checkNotNullOrEmpty_withEmpty_shouldThrowException",
+  "specification": "Der JavaDoc-Vertrag von Preconditions.checkNotNullOrEmpty(String parameter, String errorMessage) verlangt einen nicht-null und nicht-leeren String und dokumentiert eine BusinessException für null oder einen leeren String. Ein leerer String darf die Validierung nicht erfolgreich passieren.",
+  "root_cause": "In der Produktionsmethode checkNotNullOrEmpty wird parameter.length() == 0 durch parameter.length() < 0 ersetzt. Die Länge eines Strings ist nie negativ. Für den leeren String ist die gesamte Bedingung deshalb false; die Methode gibt den leeren String zurück, statt die spezifizierte BusinessException auszulösen. Der unveränderte Test erwartet diese Exception mit assertThatExceptionOfType(BusinessException.class).isThrownBy(...). Weil keine Exception ausgelöst wird, schlägt diese AssertJ-Assertion fehl. Die null-Prüfung bleibt erhalten, die Änderung ist syntaktisch und typmäßig gültig. Die beiden Zusatzänderungen betreffen ausschließlich JavaDoc-Kommentare.",
+  "expected_error": "java.lang.AssertionError: Expecting code to raise a throwable.",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentFacade.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentOrchestratorFacade.java"
+  ]
+}

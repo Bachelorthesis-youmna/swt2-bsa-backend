@@ -1,0 +1,24 @@
+{
+  "case_id": "assertion_003",
+  "error_class": "assertion",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java",
+      "old": "if (parameter == null || parameter.length() == 0) {",
+      "new": "if (parameter == null || parameter.length() < 0) {",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentFacade.java",
+      "old": "Marker interface for component facades.",
+      "new": "Marker interface for application component facades.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentOrchestratorFacade.java",
+      "old": "The orchestrator component orchestrates other components.",
+      "new": "The orchestrator component coordinates other components.",
+      "role": "harmless"
+    }
+  ]
+}
