@@ -1,0 +1,13 @@
+{
+  "case_id": "assertion_002",
+  "error_class": "assertion",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java",
+  "test_class": "de.bogenliga.application.common.utils.LigaSlugUtilTest",
+  "test_method": "isValid_invalidSlugs_false",
+  "root_cause": "Am Anfang der Produktionsmethode LigaSlugUtil.isValid(String slug) wird die Programm-Assertion assert slug != null : \"slug must not be null\"; hinzugefügt. Diese Vorbedingung widerspricht dem bisherigen Verhalten: null ist eine zulässige Eingabe, für die die Methode false zurückgibt. Der unveränderte Test isValid_invalidSlugs_false ruft isValid(null) auf. Bei aktivierten Java-Assertions soll deshalb bereits in der Produktionsmethode java.lang.AssertionError ausgelöst werden, bevor die JUnit-Assertion assertFalse ihren Rückgabewert prüfen kann. Die Änderung ist syntaktisch und typmäßig gültig; die zwei weiteren Änderungen korrigieren ausschließlich einen JavaDoc-Tippfehler.",
+  "expected_error": "java.lang.AssertionError: slug must not be null",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/BusinessException.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/TechnicalException.java"
+  ]
+}

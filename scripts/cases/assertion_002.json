@@ -1,0 +1,24 @@
+{
+  "case_id": "assertion_002",
+  "error_class": "assertion",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java",
+      "old": "public static boolean isValid(String slug) {",
+      "new": "public static boolean isValid(String slug) {\n        assert slug != null : \"slug must not be null\";",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/BusinessException.java",
+      "old": "Enthaltenede Exceptions werden als Text übertragen, um keine",
+      "new": "Enthaltene Exceptions werden als Text übertragen, um keine",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/exception/TechnicalException.java",
+      "old": "Enthaltenede Exceptions werden als Text übertragen, um keine",
+      "new": "Enthaltene Exceptions werden als Text übertragen, um keine",
+      "role": "harmless"
+    }
+  ]
+}
