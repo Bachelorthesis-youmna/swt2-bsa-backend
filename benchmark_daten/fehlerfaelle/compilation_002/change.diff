@@ -1,0 +1,38 @@
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/mapping/TransferObjectMapper.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/mapping/TransferObjectMapper.java
+index 1f19a8b27..e7c7e2c4e 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/mapping/TransferObjectMapper.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/mapping/TransferObjectMapper.java
+@@ -1,7 +1,7 @@
+ package de.bogenliga.application.common.mapping;
+ 
+ /**
+- * Marker interface for transfer object mapper.
++ * Marker interface for transfer object mappers.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/UserProvider.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/UserProvider.java
+index 45a80521a..11bad3e57 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/UserProvider.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/UserProvider.java
+@@ -3,7 +3,7 @@ package de.bogenliga.application.common.service;
+ import java.security.Principal;
+ 
+ /**
+- * I handle operations with the current user.
++ * Provides operations for the currently authenticated user.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java
+index 87dedd1ee..e3d7b6e19 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java
+@@ -1,6 +1,6 @@
+ package de.bogenliga.application.common.service.types;
+ 
+-import de.bogenliga.application.common.types.TransferObject;
++import de.bogenliga.application.common.type.TransferObject;
+ 
+ /**
+  * Marker interface to transfer service data to the external consumer.

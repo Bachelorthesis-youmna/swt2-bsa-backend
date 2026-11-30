@@ -1,6 +1,6 @@
 package de.bogenliga.application.common.service.types;
 
-import de.bogenliga.application.common.types.TransferObject;
+import de.bogenliga.application.common.type.TransferObject;
 
 /**
  * Marker interface to transfer service data to the external consumer.

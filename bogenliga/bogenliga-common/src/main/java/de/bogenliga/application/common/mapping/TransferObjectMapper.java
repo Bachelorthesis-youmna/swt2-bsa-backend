@@ -1,7 +1,7 @@
 package de.bogenliga.application.common.mapping;
 
 /**
- * Marker interface for transfer object mapper.
+ * Marker interface for transfer object mappers.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */

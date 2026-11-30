@@ -3,7 +3,7 @@ package de.bogenliga.application.common.service;
 import java.security.Principal;
 
 /**
- * I handle operations with the current user.
+ * Provides operations for the currently authenticated user.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */
