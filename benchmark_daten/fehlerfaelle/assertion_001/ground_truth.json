@@ -1,0 +1,13 @@
+{
+  "case_id": "assertion_001",
+  "error_class": "assertion",
+  "causal_file": "bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java",
+  "test_class": "de.bogenliga.application.common.utils.LigaSlugUtilTest",
+  "test_method": "toSlug_returnsLigaForNullOrBlank",
+  "root_cause": "In der bestehenden JUnit-Assertion für LigaSlugUtil.toSlug(null) wird der erwartete String von liga auf default geändert. Die unveränderte Produktivmethode gibt für null weiterhin liga zurück. Die Assertion soll deshalb mit org.junit.ComparisonFailure fehlschlagen. Es werden weder die Testannotation noch die Methodensignatur oder der Produktivcode geändert; die beiden Zusatzänderungen betreffen ausschließlich JavaDoc-Kommentare.",
+  "expected_error": "expected:<[default]> but was:<[liga]>",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/BusinessEntity.java"
+  ]
+}

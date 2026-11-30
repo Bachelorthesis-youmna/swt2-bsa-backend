@@ -1,0 +1,24 @@
+{
+  "case_id": "assertion_001",
+  "error_class": "assertion",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java",
+      "old": "assertEquals(\"liga\", LigaSlugUtil.toSlug(null));",
+      "new": "assertEquals(\"default\", LigaSlugUtil.toSlug(null));",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java",
+      "old": "Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}",
+      "new": "Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/BusinessEntity.java",
+      "old": "Marker interface for database entity representations.",
+      "new": "Marker interface for representations of database entities.",
+      "role": "harmless"
+    }
+  ]
+}
