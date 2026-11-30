@@ -1,9 +1,11 @@
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CASES = REPO / "scripts" / "cases"
+RESULTS = REPO.parent / "benchmark_ergebnisse"
 
 def git(*args):
     result = subprocess.run(
@@ -43,7 +45,49 @@ def create_branch(case_id):
         check=True
     )
 
-    print(f"Fehlerfall {case_id} wurde eingebaut.")
+    
+    output = RESULTS / case_id
+    output.mkdir(parents=True, exist_ok=True)
+
+
+    diff = git("diff", "--binary")
+    (output / "change.diff").write_text(
+        diff, encoding="utf-8"
+    )
+
+    print("Maven-Build startet ...")
+
+    command = [
+        "docker", "run", "--rm",
+        "-v", f"{REPO}:/workspace",
+        "-w", "/workspace/bogenliga",
+        "maven:3.9-eclipse-temurin-17",
+        "mvn", "-B", "test"
+    ]
+
+    with (output / "build.log").open("w", encoding="utf-8") as log:
+        result = subprocess.run(
+            command,
+            cwd=REPO,
+            stdout=log,
+            stderr=subprocess.STDOUT
+        )
+
+    metadata = {
+        "case_id": case_id,
+        "branch": branch,
+        "build_exit_code": result.returncode,
+        "build_success": result.returncode == 0
+    }
+
+    (output / "metadata.json").write_text(
+        json.dumps(metadata, indent=2),
+        encoding="utf-8"
+    )
+
+    print(f"Build-Exit-Code: {result.returncode}")
+    print(f"Ergebnisse gespeichert: {output}")
+
 
 
 if __name__ == "__main__":
