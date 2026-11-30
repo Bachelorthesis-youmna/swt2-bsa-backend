@@ -1,0 +1,39 @@
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/BusinessEntity.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/BusinessEntity.java
+index 5f885ca16..435cd4120 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/BusinessEntity.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/BusinessEntity.java
+@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.entity;
+ import java.io.Serializable;
+ 
+ /**
+- * Marker interface for database entity representations.
++ * Marker interface for representations of database entities.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java
+index 7fc09cbc6..8e0172222 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java
+@@ -5,7 +5,7 @@ import de.bogenliga.application.common.mapping.TransferObjectMapper;
+ import de.bogenliga.application.common.service.types.DataTransferObject;
+ 
+ /**
+- * Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}
++ * Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java b/bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java
+index 66e4b4d42..8272ecb5f 100644
+--- a/bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java
++++ b/bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java
+@@ -15,7 +15,7 @@ public class LigaSlugUtilTest {
+     // toSlug: null oder Blank -> "liga"
+     @Test
+     public void toSlug_returnsLigaForNullOrBlank() {
+-        assertEquals("liga", LigaSlugUtil.toSlug(null));
++        assertEquals("default", LigaSlugUtil.toSlug(null));
+         assertEquals("liga", LigaSlugUtil.toSlug(""));
+         assertEquals("liga", LigaSlugUtil.toSlug(" "));
+         assertEquals("liga", LigaSlugUtil.toSlug("\t"));

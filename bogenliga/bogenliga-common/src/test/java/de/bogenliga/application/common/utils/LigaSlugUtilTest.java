@@ -15,7 +15,7 @@ public class LigaSlugUtilTest {
     // toSlug: null oder Blank -> "liga"
     @Test
     public void toSlug_returnsLigaForNullOrBlank() {
-        assertEquals("liga", LigaSlugUtil.toSlug(null));
+        assertEquals("default", LigaSlugUtil.toSlug(null));
         assertEquals("liga", LigaSlugUtil.toSlug(""));
         assertEquals("liga", LigaSlugUtil.toSlug(" "));
         assertEquals("liga", LigaSlugUtil.toSlug("\t"));

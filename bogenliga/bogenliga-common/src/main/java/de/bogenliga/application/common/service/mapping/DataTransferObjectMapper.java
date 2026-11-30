@@ -5,7 +5,7 @@ import de.bogenliga.application.common.mapping.TransferObjectMapper;
 import de.bogenliga.application.common.service.types.DataTransferObject;
 
 /**
- * Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}
+ * Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */
