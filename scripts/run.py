@@ -5,7 +5,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CASES = REPO / "scripts" / "cases"
-RESULTS = REPO.parent / "benchmark_ergebnisse"
+RESULTS = REPO / "benchmark_daten" / "fehlerfaelle"
 
 def git(*args):
     result = subprocess.run(
