@@ -1,7 +1,7 @@
 package de.bogenliga.application.common.component;
 
 /**
- * Marker interface for component facades.
+ * Marker interface for application component facades.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */

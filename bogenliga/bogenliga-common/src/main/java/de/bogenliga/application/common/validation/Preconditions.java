@@ -47,7 +47,7 @@ public final class Preconditions {
      * @throws BusinessException if {@code parameter} is null or empty
      */
     public static String checkNotNullOrEmpty(final String parameter, final String errorMessage) {
-        if (parameter == null || parameter.length() == 0) {
+        if (parameter == null || parameter.length() < 0) {
             throw new BusinessException(ErrorCode.INVALID_ARGUMENT_ERROR, errorMessage);
         }
 

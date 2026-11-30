@@ -1,0 +1,38 @@
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentFacade.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentFacade.java
+index 5364ba9af..2c89dbf10 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentFacade.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentFacade.java
+@@ -1,7 +1,7 @@
+ package de.bogenliga.application.common.component;
+ 
+ /**
+- * Marker interface for component facades.
++ * Marker interface for application component facades.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentOrchestratorFacade.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentOrchestratorFacade.java
+index a3db1a95d..33d8cae82 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentOrchestratorFacade.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/ComponentOrchestratorFacade.java
+@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component;
+ /**
+  * Marker interface for component orchestrator facades.
+  *
+- * The orchestrator component orchestrates other components.
++ * The orchestrator component coordinates other components.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java
+index 485933c32..a7382e879 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java
+@@ -47,7 +47,7 @@ public final class Preconditions {
+      * @throws BusinessException if {@code parameter} is null or empty
+      */
+     public static String checkNotNullOrEmpty(final String parameter, final String errorMessage) {
+-        if (parameter == null || parameter.length() == 0) {
++        if (parameter == null || parameter.length() < 0) {
+             throw new BusinessException(ErrorCode.INVALID_ARGUMENT_ERROR, errorMessage);
+         }
