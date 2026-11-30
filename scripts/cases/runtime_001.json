@@ -1,0 +1,24 @@
+{
+  "case_id": "runtime_001",
+  "error_class": "runtime",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-application/src/main/java/de/bogenliga/application/services/v1/download/DownloadService.java",
+      "old": "InputStream is = new ByteArrayInputStream(fileBloB);",
+      "new": "InputStream is = new java.util.zip.GZIPInputStream(new ByteArrayInputStream(fileBloB));",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java",
+      "old": "Marker interface for data access objects.",
+      "new": "Marker interface for database access objects.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/ErrorCategory.java",
+      "old": "I define the categories for the error codes.",
+      "new": "Defines the categories used by error codes.",
+      "role": "harmless"
+    }
+  ]
+}
