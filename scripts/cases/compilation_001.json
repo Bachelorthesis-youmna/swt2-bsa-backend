@@ -1,0 +1,25 @@
+
+{
+  "case_id": "compilation_001",
+  "error_class": "compilation",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java",
+      "old": "public static OffsetDateTime currentDateTimeUtc() {",
+      "new": "public static OffsetDateTime currentUtcDateTime() {",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/ServiceFacade.java",
+      "old": "Marker interface for service facades.",
+      "new": "Marker interface for service facade interfaces.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/types/TransferObject.java",
+      "old": "Marker interface for all transfer objects",
+      "new": "Marker interface for all transfer objects.",
+      "role": "harmless"
+    }
+  ]
+}
