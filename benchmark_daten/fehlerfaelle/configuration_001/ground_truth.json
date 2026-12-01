@@ -1,0 +1,11 @@
+{
+  "case_id": "configuration_001",
+  "error_class": "configuration",
+  "causal_file": "bogenliga/bogenliga-common/pom.xml",
+  "root_cause": "maven.compiler.release wird von 17 auf 21 gesetzt, während der Docker-Runner Java 17 verwendet. Das verwendete maven-compiler-plugin 3.6.2 bindet seinen release-Parameter an ${maven.compiler.release}; die geprüften Parent-POMs überschreiben ihn nicht. Der Compiler erhält damit --release 21, das javac aus JDK 17 nicht unterstützt. Ursache ist die Maven-Konfiguration, nicht der Java-Programmcode.",
+  "expected_error": "Fatal error compiling: error: release version 21 not supported",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/ServiceFacade.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/types/TransferObject.java"
+  ]
+}

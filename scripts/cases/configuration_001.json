@@ -1,0 +1,24 @@
+{
+  "case_id": "configuration_001",
+  "error_class": "configuration",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/pom.xml",
+      "old": "<maven.compiler.release>17</maven.compiler.release>",
+      "new": "<maven.compiler.release>21</maven.compiler.release>",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/ServiceFacade.java",
+      "old": "Marker interface for service facades.",
+      "new": "Marker interface for application service facades.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/types/TransferObject.java",
+      "old": "Marker interface for all transfer objects",
+      "new": "Marker interface shared by transfer objects.",
+      "role": "harmless"
+    }
+  ]
+}
