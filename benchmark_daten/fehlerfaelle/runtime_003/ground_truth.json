@@ -1,0 +1,13 @@
+{
+  "case_id": "runtime_003",
+  "error_class": "runtime",
+  "causal_file": "bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java",
+  "test_class": "de.bogenliga.application.business.meldezettel.impl.business.MeldezettelComponentImplTest",
+  "test_method": "getMeldezettelPDFasByteArray_8_Teams",
+  "root_cause": "Der PdfWriter in getMeldezettelPDFasByteArray schreibt irrt?mlich nach exports/meldezettel.pdf statt in den vorhandenen ByteArrayOutputStream. Das Exportverzeichnis wird nicht angelegt und ist im unver?nderten Build- und Modulverzeichnis nicht vorhanden. Deshalb kann die nicht vorhandene Ausgabedatei nicht angelegt werden: FileOutputStream l?st java.io.FileNotFoundException aus. Nur ein fehlender Dateiname allein w?rde daf?r nicht gen?gen, da der Ausgabestream eine Datei in einem vorhandenen Verzeichnis anlegen k?nnte.",
+  "expected_error": "TechnicalException: INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/CommonDataObject.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/TransactionManager.java"
+  ]
+}

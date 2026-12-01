@@ -1,0 +1,24 @@
+{
+  "case_id": "runtime_003",
+  "error_class": "runtime",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java",
+      "old": "PdfWriter writer = new PdfWriter(result);",
+      "new": "PdfWriter writer = new PdfWriter(\"exports/meldezettel.pdf\");",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/CommonDataObject.java",
+      "old": "TODO [AL] class documentation",
+      "new": "Base class for common data object metadata.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/TransactionManager.java",
+      "old": "Start a transaction",
+      "new": "Start a database transaction",
+      "role": "harmless"
+    }
+  ]
+}
