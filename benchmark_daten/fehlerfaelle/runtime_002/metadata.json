@@ -1,0 +1,6 @@
+{
+  "case_id": "runtime_002",
+  "branch": "benchmark/runtime_002",
+  "build_exit_code": 1,
+  "build_success": false
+}

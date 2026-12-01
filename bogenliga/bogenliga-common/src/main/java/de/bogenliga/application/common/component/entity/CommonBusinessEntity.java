@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.entity;
 import java.sql.Timestamp;
 
 /**
- * Helper class for versioned database entity representations.
+ * Base class for versioned database entity representations.
  *
  * Versioned business entities are used to detect concurrent modifications.
  *

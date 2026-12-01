@@ -1,0 +1,39 @@
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/CommonBusinessEntity.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/CommonBusinessEntity.java
+index 4e2f49e3a..4205e590e 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/CommonBusinessEntity.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/CommonBusinessEntity.java
+@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.entity;
+ import java.sql.Timestamp;
+ 
+ /**
+- * Helper class for versioned database entity representations.
++ * Base class for versioned database entity representations.
+  *
+  * Versioned business entities are used to detect concurrent modifications.
+  *
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java
+index 165776363..088714e4e 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java
+@@ -197,5 +197,8 @@ public class PostgresqlTransactionManager implements TransactionManager {
+             LOG.info("Datasource {} {} found and registered.", databaseMetaData.getDatabaseProductName(),
+                     databaseMetaData.getDatabaseProductVersion());
+         }
++        catch (SQLException e) {
++            LOG.warn("Database connection check failed.", e);
++        }
+     }
+ }
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/SessionHandler.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/SessionHandler.java
+index 51dc0c069..ee4b6f51f 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/SessionHandler.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/SessionHandler.java
+@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
+ /**
+  * I save session information for the current thread.
+  *
+- * Handle database connection and support the transaction management.
++ * Handles database connections and supports transaction management.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */

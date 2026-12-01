@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 /**
  * I save session information for the current thread.
  *
- * Handle database connection and support the transaction management.
+ * Handles database connections and supports transaction management.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */

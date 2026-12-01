@@ -197,5 +197,8 @@ public class PostgresqlTransactionManager implements TransactionManager {
             LOG.info("Datasource {} {} found and registered.", databaseMetaData.getDatabaseProductName(),
                     databaseMetaData.getDatabaseProductVersion());
         }
+        catch (SQLException e) {
+            LOG.warn("Database connection check failed.", e);
+        }
     }
 }
