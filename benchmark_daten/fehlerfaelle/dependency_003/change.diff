@@ -1,0 +1,39 @@
+diff --git a/bogenliga/bogenliga-application/pom.xml b/bogenliga/bogenliga-application/pom.xml
+index f29977373..8251c3bf1 100644
+--- a/bogenliga/bogenliga-application/pom.xml
++++ b/bogenliga/bogenliga-application/pom.xml
+@@ -95,7 +95,7 @@
+             <!-- JSON Web Token -->
+             <groupId>io.jsonwebtoken</groupId>
+             <artifactId>jjwt</artifactId>
+-            <version>0.7.0</version>
++            <version>0.12.6</version>
+         </dependency>
+ 
+         <!-- Swagger API documentation -->
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/DatabaseConfiguration.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/DatabaseConfiguration.java
+index a4606c6c5..804397611 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/DatabaseConfiguration.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/DatabaseConfiguration.java
+@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
+ import org.springframework.stereotype.Component;
+ 
+ /**
+- * I contain the type-safe values of the application properties with the prefix "database."
++ * Contains type-safe application property values with the prefix "database.".
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/SecurityJsonWebTokenConfiguration.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/SecurityJsonWebTokenConfiguration.java
+index d6a7eecc4..9392c7934 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/SecurityJsonWebTokenConfiguration.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/SecurityJsonWebTokenConfiguration.java
+@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
+ import org.springframework.stereotype.Component;
+ 
+ /**
+- * I contain the type-safe values of the application properties with the prefix "security.jwt."
++ * Contains type-safe application property values with the prefix "security.jwt.".
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */

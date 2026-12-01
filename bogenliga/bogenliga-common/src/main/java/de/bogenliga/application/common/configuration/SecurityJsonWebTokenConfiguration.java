@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * I contain the type-safe values of the application properties with the prefix "security.jwt."
+ * Contains type-safe application property values with the prefix "security.jwt.".
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */
