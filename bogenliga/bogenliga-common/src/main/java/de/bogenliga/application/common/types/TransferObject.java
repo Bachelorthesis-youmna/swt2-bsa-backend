@@ -3,7 +3,7 @@ package de.bogenliga.application.common.types;
 import java.io.Serializable;
 
 /**
- * Marker interface for all transfer objects
+ * Marker interface shared by transfer objects.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  * @see <a href="https://www.oracle.com/technetwork/java/transferobject-139757.html">
