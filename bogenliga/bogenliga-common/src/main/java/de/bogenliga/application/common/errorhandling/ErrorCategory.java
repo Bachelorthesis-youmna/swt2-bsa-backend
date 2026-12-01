@@ -1,7 +1,7 @@
 package de.bogenliga.application.common.errorhandling;
 
 /**
- * I define the categories for the error codes.
+ * Defines the available error code categories.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */
