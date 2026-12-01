@@ -1,0 +1,24 @@
+{
+  "case_id": "configuration_002",
+  "error_class": "configuration",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/pom.xml",
+      "old": "<version>3.2.5</version>",
+      "new": "<version>3.2.5</version>\n                <configuration>\n                    <forkedProcessTimeoutInSeconds>not-a-number</forkedProcessTimeoutInSeconds>\n                </configuration>",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/ErrorCategory.java",
+      "old": "I define the categories for the error codes.",
+      "new": "Defines the available error code categories.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java",
+      "old": "Marker interface for business logic activities.",
+      "new": "Marker interface identifying business logic activities.",
+      "role": "harmless"
+    }
+  ]
+}

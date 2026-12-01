@@ -1,0 +1,11 @@
+{
+  "case_id": "configuration_002",
+  "error_class": "configuration",
+  "causal_file": "bogenliga/bogenliga-common/pom.xml",
+  "root_cause": "Das aktive maven-surefire-plugin 3.2.5 erhält forkedProcessTimeoutInSeconds=not-a-number. Der Plugin-Deskriptor deklariert diesen Parameter als int. Bei mvn -B test wird das Surefire-Goal test ausgeführt; Maven soll beim Konfigurieren des Plugins an der ungültigen Ganzzahl scheitern, bevor die Tests starten. Das POM bleibt gültiges XML; Java-Version, Plugin-Version und Dependency-Versionen bleiben unverändert.",
+  "expected_error": "Unable to parse configuration of mojo org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test for parameter forkedProcessTimeoutInSeconds: Cannot convert 'not-a-number' to int",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/ErrorCategory.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java"
+  ]
+}
