@@ -1,0 +1,12 @@
+{
+  "case_id": "dependency_003",
+  "error_class": "dependency",
+  "causal_file": "bogenliga/bogenliga-application/pom.xml",
+  "root_cause": "io.jsonwebtoken:jjwt wird von 0.7.0 auf 0.12.6 aktualisiert. Jwts.parser() liefert danach JwtParserBuilder statt JwtParser. JwtTokenProvider.java verwendet weiterhin Jwts.parser().setSigningKey(secretKey).parseClaimsJws(token). Auf JwtParserBuilder existiert parseClaimsJws nicht; vor dem Parsen wäre nun ein build()-Aufruf erforderlich. Dies ist eine inkompatible Änderung des Rückgabetyps, keine generelle Entfernung von parseClaimsJws aus JwtParser. Erwartet ist ein Java-Kompilierungsfehler im Modul bogenliga-application; weitere API-bedingte Compilerdiagnosen sind möglich.",
+  "expected_error": "cannot find symbol: method parseClaimsJws(java.lang.String); location: interface io.jsonwebtoken.JwtParserBuilder",
+  "api_evidence": "Veröffentlichte Quellarchive verglichen: jjwt-0.7.0-sources.jar enthält public static JwtParser parser(); jjwt-api-0.12.6-sources.jar enthält public static JwtParserBuilder parser(). JwtParserBuilder stellt build(), aber kein parseClaimsJws bereit. Die Methode parseClaimsJws bleibt in JwtParser vorhanden.",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/DatabaseConfiguration.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/SecurityJsonWebTokenConfiguration.java"
+  ]
+}

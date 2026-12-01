@@ -1,0 +1,24 @@
+{
+  "case_id": "dependency_003",
+  "error_class": "dependency",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-application/pom.xml",
+      "old": "<version>0.7.0</version>",
+      "new": "<version>0.12.6</version>",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/DatabaseConfiguration.java",
+      "old": "I contain the type-safe values of the application properties with the prefix \"database.\"",
+      "new": "Contains type-safe application property values with the prefix \"database.\".",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/configuration/SecurityJsonWebTokenConfiguration.java",
+      "old": "I contain the type-safe values of the application properties with the prefix \"security.jwt.\"",
+      "new": "Contains type-safe application property values with the prefix \"security.jwt.\".",
+      "role": "harmless"
+    }
+  ]
+}
