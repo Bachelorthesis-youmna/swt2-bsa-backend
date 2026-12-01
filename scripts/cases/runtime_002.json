@@ -1,0 +1,24 @@
+{
+  "case_id": "runtime_002",
+  "error_class": "runtime",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java",
+      "old": "    void testConnection() throws SQLException {\r\n        try (Connection connection = getDataSource().getConnection()) {\r\n            DatabaseMetaData databaseMetaData = connection.getMetaData();\r\n            LOG.info(\"Datasource {} {} found and registered.\", databaseMetaData.getDatabaseProductName(),\r\n                    databaseMetaData.getDatabaseProductVersion());\r\n        }\r\n    }",
+      "new": "    void testConnection() throws SQLException {\r\n        try (Connection connection = getDataSource().getConnection()) {\r\n            DatabaseMetaData databaseMetaData = connection.getMetaData();\r\n            LOG.info(\"Datasource {} {} found and registered.\", databaseMetaData.getDatabaseProductName(),\r\n                    databaseMetaData.getDatabaseProductVersion());\r\n        }\r\n        catch (SQLException e) {\r\n            LOG.warn(\"Database connection check failed.\", e);\r\n        }\r\n    }",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/SessionHandler.java",
+      "old": "Handle database connection and support the transaction management.",
+      "new": "Handles database connections and supports transaction management.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/CommonBusinessEntity.java",
+      "old": "Helper class for versioned database entity representations.",
+      "new": "Base class for versioned database entity representations.",
+      "role": "harmless"
+    }
+  ]
+}

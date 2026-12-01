@@ -1,0 +1,13 @@
+{
+  "case_id": "runtime_002",
+  "error_class": "runtime",
+  "causal_file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java",
+  "test_class": "de.bogenliga.application.common.database.tx.PostgresqlTransactionManagerTest",
+  "test_method": "testConnection_withConnectionProblem_shouldThrowException",
+  "root_cause": "testConnection() fängt SQLException neu ab und protokolliert sie nur, statt sie wie bisher an den Aufrufer weiterzugeben. Der vorhandene Mockito-Test simuliert die SQLException mit doThrow(SQLException.class).when(dataSource).getConnection() und erwartet ihre Weitergabe. Es findet kein realer Datenbankzugriff statt.",
+  "expected_error": "java.lang.AssertionError: Expecting code to raise a throwable.",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/SessionHandler.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/entity/CommonBusinessEntity.java"
+  ]
+}
