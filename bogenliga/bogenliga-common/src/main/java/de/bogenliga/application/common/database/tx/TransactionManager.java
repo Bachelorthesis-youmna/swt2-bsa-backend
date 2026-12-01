@@ -14,7 +14,7 @@ public interface TransactionManager {
     boolean isActive();
 
     /**
-     * Start a transaction
+     * Start a database transaction
      */
     void begin();
 

@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.types;
 import java.time.OffsetDateTime;
 
 /**
- * TODO [AL] class documentation
+ * Base class for common data object metadata.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */

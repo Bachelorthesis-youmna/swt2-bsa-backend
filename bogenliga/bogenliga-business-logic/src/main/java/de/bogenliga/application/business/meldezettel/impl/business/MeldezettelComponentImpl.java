@@ -96,7 +96,7 @@ public class MeldezettelComponentImpl implements MeldezettelComponent {
 
         
         try (ByteArrayOutputStream result = new ByteArrayOutputStream();
-             PdfWriter writer = new PdfWriter(result);
+             PdfWriter writer = new PdfWriter("exports/meldezettel.pdf");
              PdfDocument pdfDocument = new PdfDocument(writer);
              Document doc = new Document(pdfDocument, PageSize.A4)) {
 

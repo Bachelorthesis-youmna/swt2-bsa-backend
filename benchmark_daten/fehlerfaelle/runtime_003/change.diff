@@ -1,0 +1,38 @@
+diff --git a/bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java b/bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java
+index 652705422..00783a930 100644
+--- a/bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java
++++ b/bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java
+@@ -96,7 +96,7 @@ public class MeldezettelComponentImpl implements MeldezettelComponent {
+ 
+         
+         try (ByteArrayOutputStream result = new ByteArrayOutputStream();
+-             PdfWriter writer = new PdfWriter(result);
++             PdfWriter writer = new PdfWriter("exports/meldezettel.pdf");
+              PdfDocument pdfDocument = new PdfDocument(writer);
+              Document doc = new Document(pdfDocument, PageSize.A4)) {
+ 
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/CommonDataObject.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/CommonDataObject.java
+index 584250bd2..1e9ff828b 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/CommonDataObject.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/types/CommonDataObject.java
+@@ -3,7 +3,7 @@ package de.bogenliga.application.common.component.types;
+ import java.time.OffsetDateTime;
+ 
+ /**
+- * TODO [AL] class documentation
++ * Base class for common data object metadata.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/TransactionManager.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/TransactionManager.java
+index 25ccc625e..18b8296b8 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/TransactionManager.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/TransactionManager.java
+@@ -14,7 +14,7 @@ public interface TransactionManager {
+     boolean isActive();
+ 
+     /**
+-     * Start a transaction
++     * Start a database transaction
+      */
+     void begin();
