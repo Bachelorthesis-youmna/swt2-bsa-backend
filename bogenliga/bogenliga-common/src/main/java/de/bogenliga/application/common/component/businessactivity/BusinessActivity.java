@@ -1,7 +1,7 @@
 package de.bogenliga.application.common.component.businessactivity;
 
 /**
- * Marker interface for business logic activities.
+ * Marker interface for application business activities.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  */

@@ -74,7 +74,7 @@
         <dependency>
             <groupId>commons-dbutils</groupId>
             <artifactId>commons-dbutils</artifactId>
-            <version>1.6</version>
+            <version>1.6-benchmark-missing-dependency-001</version>
         </dependency>
 
         <!-- TEST -->

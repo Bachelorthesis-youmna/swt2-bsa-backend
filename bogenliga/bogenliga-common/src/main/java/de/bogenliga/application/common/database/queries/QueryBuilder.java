@@ -8,7 +8,7 @@ import de.bogenliga.application.common.validation.Preconditions;
  * "Not so simple anymore" query builder utility class. Use it in case you
  * don't want those unhandy raw SQL strings inside your DAO.
  *
- * Does support:
+ * Supports:
  * Simple queries, subselects, simple joins with equality, aliases for table names and fields, grouping and ordering.
  *
  * Best practice:

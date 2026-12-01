@@ -1,0 +1,39 @@
+diff --git a/bogenliga/bogenliga-common/pom.xml b/bogenliga/bogenliga-common/pom.xml
+index 963ef5d32..1d6a06675 100644
+--- a/bogenliga/bogenliga-common/pom.xml
++++ b/bogenliga/bogenliga-common/pom.xml
+@@ -74,7 +74,7 @@
+         <dependency>
+             <groupId>commons-dbutils</groupId>
+             <artifactId>commons-dbutils</artifactId>
+-            <version>1.6</version>
++            <version>1.6-benchmark-missing-dependency-001</version>
+         </dependency>
+ 
+         <!-- TEST -->
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java
+index f1f571021..ef4e73ee1 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java
+@@ -1,7 +1,7 @@
+ package de.bogenliga.application.common.component.businessactivity;
+ 
+ /**
+- * Marker interface for business logic activities.
++ * Marker interface for application business activities.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  */
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/queries/QueryBuilder.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/queries/QueryBuilder.java
+index 7a2e60343..7a3af79b8 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/queries/QueryBuilder.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/queries/QueryBuilder.java
+@@ -8,7 +8,7 @@ import de.bogenliga.application.common.validation.Preconditions;
+  * "Not so simple anymore" query builder utility class. Use it in case you
+  * don't want those unhandy raw SQL strings inside your DAO.
+  *
+- * Does support:
++ * Supports:
+  * Simple queries, subselects, simple joins with equality, aliases for table names and fields, grouping and ordering.
+  *
+  * Best practice:

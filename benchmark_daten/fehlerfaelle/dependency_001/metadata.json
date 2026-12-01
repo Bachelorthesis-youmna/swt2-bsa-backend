@@ -1,0 +1,6 @@
+{
+  "case_id": "dependency_001",
+  "branch": "benchmark/dependency_001",
+  "build_exit_code": 1,
+  "build_success": false
+}
