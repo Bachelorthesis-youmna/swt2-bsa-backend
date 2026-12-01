@@ -5,7 +5,7 @@ import de.bogenliga.application.common.component.types.DataObject;
 import de.bogenliga.application.common.mapping.TransferObjectMapper;
 
 /**
- * Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}
+ * Interface for mapping implementations of {@link DataObject} and {@link BusinessEntity}.
  *
  * @author Andre Lehnert, BettercallPaul gmbh
  * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html">

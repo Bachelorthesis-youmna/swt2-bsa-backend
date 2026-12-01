@@ -1,0 +1,39 @@
+diff --git a/bogenliga/bogenliga-common/pom.xml b/bogenliga/bogenliga-common/pom.xml
+index 963ef5d32..977fad8bb 100644
+--- a/bogenliga/bogenliga-common/pom.xml
++++ b/bogenliga/bogenliga-common/pom.xml
+@@ -239,7 +239,7 @@
+                     <execution>
+                         <id>prepare-agent</id>
+                         <goals>
+-                            <goal>prepare-agent</goal>
++                            <goal>prepare-agnet</goal>
+                         </goals>
+                     </execution>
+                 </executions>
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java
+index 16b83cb16..e714f69f2 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java
+@@ -1,7 +1,7 @@
+ package de.bogenliga.application.common.component.dao;
+ 
+ /**
+- * Marker interface for data access objects.
++ * Marker interface identifying data access objects.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  * @see <a href="http://www.oracle.com/technetwork/java/dataaccessobject-138824.html">
+diff --git a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java
+index 8f107b1a1..6394dffc3 100644
+--- a/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java
++++ b/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java
+@@ -5,7 +5,7 @@ import de.bogenliga.application.common.component.types.DataObject;
+ import de.bogenliga.application.common.mapping.TransferObjectMapper;
+ 
+ /**
+- * Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}
++ * Interface for mapping implementations of {@link DataObject} and {@link BusinessEntity}.
+  *
+  * @author Andre Lehnert, BettercallPaul gmbh
+  * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html">
