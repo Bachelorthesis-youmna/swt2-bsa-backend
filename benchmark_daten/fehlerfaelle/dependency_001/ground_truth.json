@@ -1,0 +1,11 @@
+{
+  "case_id": "dependency_001",
+  "error_class": "dependency",
+  "causal_file": "bogenliga/bogenliga-common/pom.xml",
+  "root_cause": "Die tatsächlich verwendete Dependency commons-dbutils:commons-dbutils erhält statt Version 1.6 die nicht veröffentlichte Version 1.6-benchmark-missing-dependency-001. Maven soll deshalb bei der Dependency-Auflösung für bogenliga-common scheitern, bevor Java-Kompilierung oder Tests beginnen. Die beiden Zusatzänderungen betreffen ausschließlich JavaDoc-Kommentare.",
+  "expected_error": "Could not find artifact commons-dbutils:commons-dbutils:jar:1.6-benchmark-missing-dependency-001 in central (https://repo.maven.apache.org/maven2)",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/queries/QueryBuilder.java"
+  ]
+}

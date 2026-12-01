@@ -1,0 +1,24 @@
+{
+  "case_id": "dependency_001",
+  "error_class": "dependency",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/pom.xml",
+      "old": "<version>1.6</version>",
+      "new": "<version>1.6-benchmark-missing-dependency-001</version>",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/businessactivity/BusinessActivity.java",
+      "old": "Marker interface for business logic activities.",
+      "new": "Marker interface for application business activities.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/queries/QueryBuilder.java",
+      "old": "Does support:",
+      "new": "Supports:",
+      "role": "harmless"
+    }
+  ]
+}
