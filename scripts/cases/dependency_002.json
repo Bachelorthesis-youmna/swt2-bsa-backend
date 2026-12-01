@@ -1,0 +1,24 @@
+{
+  "case_id": "dependency_002",
+  "error_class": "dependency",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/pom.xml",
+      "old": "<version>1.10.14</version>",
+      "new": "<version>1.4.0</version>",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java",
+      "old": "Marker interface to transfer service data to the external consumer.",
+      "new": "Marker interface for service data sent to external consumers.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java",
+      "old": "Interface to map implementations of the {@link DataObject} and {@link DataTransferObject}",
+      "new": "Interface for mapping implementations of {@link DataObject} and {@link DataTransferObject}.",
+      "role": "harmless"
+    }
+  ]
+}

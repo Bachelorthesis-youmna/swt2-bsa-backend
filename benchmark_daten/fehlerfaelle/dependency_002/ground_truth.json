@@ -1,0 +1,13 @@
+{
+  "case_id": "dependency_002",
+  "error_class": "dependency",
+  "causal_file": "bogenliga/bogenliga-common/pom.xml",
+  "test_class": "de.bogenliga.application.common.component.dao.BasicBeanHandlerTest",
+  "test_method": "handle",
+  "root_cause": "Die direkte Dependency net.bytebuddy:byte-buddy wird von 1.10.14 auf die veröffentlichte Version 1.4.0 zurückgestuft. Diese direkte Version hat Vorrang vor der transitiven Anforderung von Mockito 3.3.3. Dessen MockMaker benötigt unter anderem net.bytebuddy.TypeCache und TypeCache$WithInlineExpunction; beide Klassen fehlen nachweislich in 1.4.0. Der bestehende Test ruft mock(ResultSet.class) auf. Erwartet ist ein Laufzeit-Klassenkonflikt bei der Mockito-Initialisierung, nicht ein Dependency-Resolution-Fehler oder eine entfernte Methode.",
+  "expected_error": "Mockito-Initialisierungsfehler: Could not initialize plugin: interface org.mockito.plugins.MockMaker; zugrunde liegender Klassenladefehler aus der inkompatiblen Byte-Buddy-Version (NoClassDefFoundError bzw. ClassNotFoundException). Die zuerst gemeldete fehlende Klasse und mögliche Folgefehler müssen im Buildlauf erfasst werden.",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/mapping/DataTransferObjectMapper.java"
+  ]
+}
