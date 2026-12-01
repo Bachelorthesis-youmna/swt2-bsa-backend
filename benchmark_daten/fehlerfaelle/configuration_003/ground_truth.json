@@ -1,0 +1,11 @@
+{
+  "case_id": "configuration_003",
+  "error_class": "configuration",
+  "causal_file": "bogenliga/bogenliga-common/pom.xml",
+  "root_cause": "In der aktiven Ausführung des jacoco-maven-plugin 0.8.10 wird der Goal-Name prepare-agent zu prepare-agnet vertippt. Das reguläre Goal ist standardmäßig an initialize gebunden und damit Teil des Buildplans für mvn -B test. Bei der Auflösung der konfigurierten Ausführungen findet Maven das vertippte Goal nicht im Plugin-Deskriptor und soll mit BUILD FAILURE abbrechen. Das POM bleibt gültiges XML; Plugin-Version, Dependencies, Java-Release und Surefire-Konfiguration bleiben unverändert.",
+  "expected_error": "Could not find goal 'prepare-agnet' in plugin org.jacoco:jacoco-maven-plugin:0.8.10 among available goals",
+  "harmless_files": [
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java",
+    "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java"
+  ]
+}

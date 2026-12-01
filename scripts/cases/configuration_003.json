@@ -1,0 +1,24 @@
+{
+  "case_id": "configuration_003",
+  "error_class": "configuration",
+  "changes": [
+    {
+      "file": "bogenliga/bogenliga-common/pom.xml",
+      "old": "<goal>prepare-agent</goal>",
+      "new": "<goal>prepare-agnet</goal>",
+      "role": "causal"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/mapping/ValueObjectMapper.java",
+      "old": "Interface to map implementations of the {@link DataObject} and {@link BusinessEntity}",
+      "new": "Interface for mapping implementations of {@link DataObject} and {@link BusinessEntity}.",
+      "role": "harmless"
+    },
+    {
+      "file": "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java",
+      "old": "Marker interface for data access objects.",
+      "new": "Marker interface identifying data access objects.",
+      "role": "harmless"
+    }
+  ]
+}
