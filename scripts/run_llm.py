@@ -12,11 +12,11 @@ from openai import OpenAI
 REPO = Path(__file__).resolve().parent.parent
 MODEL = "deepseek-v4-flash-0731"
 API_URL = "https://chat-ai.academiccloud.de/v1"
-PARAMETERS = {"temperature": 0, "max_tokens": 2048,
+PARAMETERS = {"temperature": 0, "max_tokens": 8192,
               "response_format": {"type": "json_object"}}
 ERROR_CLASSES = ("compilation", "assertion", "runtime", "dependency", "configuration", "unknown")
 CASE_PATTERN = r"(compilation|assertion|runtime|dependency|configuration)_[0-9]{3}"
-PROMPT_VERSION = "pilot-1"
+PROMPT_VERSION = "pilot-2"
 
 FIRST_LINES, LAST_LINES = 40, 160
 MAX_LOG_CHARS, MAX_REPORT_CHARS = 24000, 16000
@@ -442,7 +442,7 @@ def main():
         for case, variants in prepared:
             for variant, request in variants.items():
                 for repeat in range(1, args.repeats + 1):
-                    path = output / case["id"] / f"{variant}_run{repeat}.json"
+                    path = output / case["id"] / "results" / f"{variant}_run{repeat}.json"
 
                     if path.exists():
                         old = json.loads(path.read_text(encoding="utf-8"))
