@@ -1,17 +1,15 @@
 {
-  "case_id": "compilation_001",
   "variant": "v1",
-  "repeat": 1,
-  "commit": "4d2c807e08ad5107e01c882f6a7781b3fe08313f",
   "model": "deepseek-v4-flash-0731",
   "parameters": {
     "temperature": 0,
-    "max_tokens": 2048,
+    "max_tokens": 8192,
     "response_format": {
       "type": "json_object"
     }
   },
-  "prompt_version": "pilot-1",
+  "prompt_version": "pilot-3",
+  "commit": "4d2c807e08ad5107e01c882f6a7781b3fe08313f",
   "messages": [
     {
       "role": "system",
@@ -49,31 +47,5 @@
     829,
     830
   ],
-  "input_sha256": "ba519ed4acda10d551a39f49966eb012abb7cb3456b5de3297beeb1d2f818f2f",
-  "status": "completed",
-  "raw_answer": "{\n  \"error_class\": \"compilation\",\n  \"causal_file\": \"/workspace/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java\",\n  \"root_cause\": \"DateProvider.java line 37 calls `currentDateTimeUtc",
-  "parsed_answer": null,
-  "validation": {
-    "valid": false,
-    "issues": [
-      "Kein gültiges JSON",
-      "Antwort wurde abgeschnitten"
-    ]
-  },
-  "usage": {
-    "completion_tokens": 2048,
-    "prompt_tokens": 1040,
-    "total_tokens": 3088,
-    "completion_tokens_details": {
-      "accepted_prediction_tokens": null,
-      "audio_tokens": null,
-      "reasoning_tokens": 1985,
-      "rejected_prediction_tokens": null,
-      "text_tokens": null
-    },
-    "prompt_tokens_details": null
-  },
-  "finish_reason": "length",
-  "model_returned": "deepseek-v4-flash-0731",
-  "duration_seconds": 15.474
+  "input_sha256": "00c11248242bd34df67f585ed686992c316bf45dd8775aef127be90626b4bc10"
 }

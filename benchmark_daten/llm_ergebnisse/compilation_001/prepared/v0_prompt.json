@@ -1,17 +1,15 @@
 {
-  "case_id": "compilation_001",
   "variant": "v0",
-  "repeat": 1,
-  "commit": "4d2c807e08ad5107e01c882f6a7781b3fe08313f",
   "model": "deepseek-v4-flash-0731",
   "parameters": {
     "temperature": 0,
-    "max_tokens": 2048,
+    "max_tokens": 8192,
     "response_format": {
       "type": "json_object"
     }
   },
-  "prompt_version": "pilot-1",
+  "prompt_version": "pilot-3",
+  "commit": "4d2c807e08ad5107e01c882f6a7781b3fe08313f",
   "messages": [
     {
       "role": "system",
@@ -193,31 +191,5 @@
     829,
     830
   ],
-  "input_sha256": "c0fbb287d897d8192ee44be9a99b511503e87ab688a9334067b5a62da625d6f1",
-  "status": "completed",
-  "raw_answer": "{\n  \"error_class\": \"compilation\",\n  \"causal_file\": \"/workspace/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java\",\n  \"root_cause\": \"In DateProvider.java wird in Zeile 37, Spalte 38 die Methode currentDateTimeUtc() aufgerufen, die in der Klasse DateProvider nicht definiert ist. Der Compiler meldet deshalb 'cannot find symbol'. Die Methode fehlt, wurde umbenannt, entfernt oder hat eine andere Signatur.\",\n  \"evidence_lines\": [\n    {\n      \"line\": 801,\n      \"text\": \"[ERROR] /workspace/bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java:[37,38] cannot find symbol\"\n    },\n    {\n      \"line\": 802,\n      \"text\": \"[ERROR]   symbol:   method currentDateTimeUtc()\"\n    },\n    {\n      \"line\": 803,\n      \"text\": \"[ERROR]   location: class de.bogenliga.application.common.time.DateProvider\"\n    }\n  ],\n  \"confidence\": 0.9,\n  \"alternative_explanations\": [\n    \"Die Methode existiert unter einem anderen Namen oder mit anderer Großschreibung.\",\n    \"Die Methode existiert nur mit Parametern, der Aufruf erfolgt aber ohne Argumente.\",\n    \"Der Aufruf sollte über eine andere Utility-Klasse erfolgen, aber der Klassenname fehlt im Aufruf.\"\n  ],\n  \"suggested_fix\": \"DateProvider.java prüfen und die Methode currentDateTimeUtc() ergänzen oder den Aufruf auf die tatsächlich vorhandene Methode beziehungsweise die richtige",
-  "parsed_answer": null,
-  "validation": {
-    "valid": false,
-    "issues": [
-      "Kein gültiges JSON",
-      "Antwort wurde abgeschnitten"
-    ]
-  },
-  "usage": {
-    "completion_tokens": 2048,
-    "prompt_tokens": 9409,
-    "total_tokens": 11457,
-    "completion_tokens_details": {
-      "accepted_prediction_tokens": null,
-      "audio_tokens": null,
-      "reasoning_tokens": 1668,
-      "rejected_prediction_tokens": null,
-      "text_tokens": null
-    },
-    "prompt_tokens_details": null
-  },
-  "finish_reason": "length",
-  "model_returned": "deepseek-v4-flash-0731",
-  "duration_seconds": 23.383
+  "input_sha256": "36d8315fcfdd46ffa99d1c3c8e3b1be40926a3c1ba03eccdbc20f8e657353425"
 }

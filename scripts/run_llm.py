@@ -16,7 +16,7 @@ PARAMETERS = {"temperature": 0, "max_tokens": 8192,
               "response_format": {"type": "json_object"}}
 ERROR_CLASSES = ("compilation", "assertion", "runtime", "dependency", "configuration", "unknown")
 CASE_PATTERN = r"(compilation|assertion|runtime|dependency|configuration)_[0-9]{3}"
-PROMPT_VERSION = "pilot-2"
+PROMPT_VERSION = "pilot-3"
 
 FIRST_LINES, LAST_LINES = 40, 160
 MAX_LOG_CHARS, MAX_REPORT_CHARS = 24000, 16000
@@ -173,26 +173,32 @@ def prepare(case):
                                         "cannot find symbol", "Could not resolve"]):
             errors.append(i)
 
-        if any(word in line for word in ["Tests run:", "<<< FAILURE", "<<< ERROR",
-                                        "Failed tests:", "Tests in error:",
-                                        "Failures:", "Errors:"]):
+        if (
+            ("Tests run:" in line and "Failures: 0, Errors: 0" not in line)
+            or any(word in line for word in [
+                "<<< FAILURE", "<<< ERROR",
+                "Failed tests:", "Tests in error:",
+                "[ERROR] Failures:", "[ERROR] Errors:"
+            ])
+        ):
             tests.append(i)
 
-        is_exception = any(word in line for word in [
-            "Caused by:", "Exception", "Error", " at "
-        ])
-
-        is_project_line = (
-            (" at " not in line and not line.lstrip().startswith("at "))
-            or PROJECT_PACKAGE in line
+        is_exception = (
+            "Caused by:" in line
+            or "Exception" in line
         )
 
-        if is_exception and is_project_line:
+        is_project_trace = (
+            PROJECT_PACKAGE in line
+            and ".java:" in line
+        )
+
+        if is_exception or is_project_trace:
             traces.append(i)
 
     anchors = sorted(set(errors + tests + traces))
     context = sorted({j for i in anchors for j in range(max(0, i - 2), min(len(lines), i + 3))})
-    chosen = limit_lines(lines, errors + tests + traces + context)
+    chosen = limit_lines(lines, errors + list(reversed(traces)) + tests + context)
     v1 = {
         "maven_errors": numbered(lines, set(chosen) & set(errors)),
 
