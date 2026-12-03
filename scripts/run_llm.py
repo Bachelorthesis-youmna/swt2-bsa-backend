@@ -16,12 +16,13 @@ PARAMETERS = {"temperature": 0, "max_tokens": 8192,
               "response_format": {"type": "json_object"}}
 ERROR_CLASSES = ("compilation", "assertion", "runtime", "dependency", "configuration", "unknown")
 CASE_PATTERN = r"(compilation|assertion|runtime|dependency|configuration)_[0-9]{3}"
-PROMPT_VERSION = "pilot-3"
+PROMPT_VERSION = "pilot-4"
 
 FIRST_LINES, LAST_LINES = 40, 160
 MAX_LOG_CHARS, MAX_REPORT_CHARS = 24000, 16000
 PROJECT_PACKAGE = "de.bogenliga."
 SECONDS_BETWEEN_REQUESTS = 6.1
+
 
 PROMPT = """Analysiere diesen fehlgeschlagenen Java-/Maven-Build.
 Nenne die wahrscheinlichste technische Ursache, nicht nur den Folgefehler.
@@ -31,7 +32,8 @@ Klassifiziere als compilation, assertion, runtime, dependency, configuration
 oder unknown. Antworte ausschließlich als JSON mit diesen Feldern:
 {
   "error_class": "eine erlaubte Fehlerklasse",
-  "causal_file": "Pfad/Datei.java oder null",
+  "causal_file": "Pfad zur verursachenden Datei oder null",
+  "candidate_files": ["Datei1", "Datei2", "Datei3"],
   "root_cause": "technische Ursache",
   "evidence_lines": [{"line": 1, "text": "exakte bereitgestellte Logzeile"}],
   "confidence": 0.8,
@@ -39,6 +41,10 @@ oder unknown. Antworte ausschließlich als JSON mit diesen Feldern:
   "suggested_fix": "mögliche Behebung"
 }
 Die Beispielwerte sind keine Vorgabe für die Diagnose.
+Nenne bis zu drei mögliche verursachende Dateien in candidate_files,
+sortiert nach Wahrscheinlichkeit (wahrscheinlichste Datei zuerst).
+Wenn keine Datei bestimmbar ist, verwende eine leere Liste.
+causal_file muss der ersten Datei aus candidate_files entsprechen, falls die Liste nicht leer ist, andernfalls null.
 Belege ausschließlich nummerierte Logzeilen mit ihrer ursprünglichen Zeilennummer
 und ihrem exakten Text (ohne Zeilennummer).
 """
@@ -284,8 +290,8 @@ def validate_answer_fields(parsed):
     problems = []
 
     fields = {
-        "error_class", "causal_file", "root_cause",
-        "evidence_lines", "confidence",
+        "error_class", "causal_file", "candidate_files",
+        "root_cause", "evidence_lines", "confidence",
         "alternative_explanations", "suggested_fix"
     }
 
@@ -331,6 +337,48 @@ def validate_causal_file(parsed, case):
 
             if not found:
                 problems.append("Genannte Datei nicht nachweisbar")
+
+    return problems
+
+
+def validate_candidate_files(parsed, case):
+    problems = []
+    candidates = parsed.get("candidate_files")
+
+    if not isinstance(candidates, list) or len(candidates) > 3:
+        return ["Ungültige Kandidatenliste"]
+
+    normalized_files = []
+
+    for file in candidates:
+        if not isinstance(file, str) or not file.strip():
+            problems.append("Ungültiger Kandidatenpfad")
+            continue
+
+        normalized = file.replace("\\", "/").removeprefix("./").removeprefix("/workspace/")
+
+        if ".." in normalized.split("/"):
+            problems.append("Ungültiger Kandidatenpfad")
+            continue
+
+        normalized_files.append(normalized)
+
+        if not any(
+            path == normalized or path.endswith("/" + normalized)
+            for path in case["files"]
+        ):
+            problems.append("Kandidatendatei nicht nachweisbar")
+
+    if len(set(normalized_files)) != len(normalized_files):
+        problems.append("Doppelte Kandidatendateien")
+
+    causal_file = parsed.get("causal_file")
+
+    if candidates:
+        if not isinstance(causal_file, str) or causal_file != candidates[0]:
+            problems.append("causal_file stimmt nicht mit Top-1 überein")
+    elif causal_file is not None:
+        problems.append("causal_file muss null sein")
 
     return problems
 
@@ -397,6 +445,7 @@ def validate(answer, case, request):
     problems = []
     problems.extend(validate_answer_fields(parsed))
     problems.extend(validate_causal_file(parsed, case))
+    problems.extend(validate_candidate_files(parsed, case))
 
     evidence_problems, evidence = validate_log_evidence(
         parsed, case, request
