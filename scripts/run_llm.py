@@ -56,7 +56,7 @@ def read_git(branch, path):
 
     return data.decode("utf-8-sig")
 
-def case_names():
+def get_benchmark_cases_from_branches():
     refs = git("branch", "--list", "benchmark/*").decode()
     cases = []
 
@@ -67,7 +67,7 @@ def case_names():
             cases.append(name)
     return sorted(cases)
 
-def load_case(case_id):
+def load_benchmark_case_from_git(case_id):
     branch = f"benchmark/{case_id}"
     commit = git("rev-parse", branch).decode().strip()
     folder = f"benchmark_daten/fehlerfaelle/{case_id}/"
@@ -104,7 +104,7 @@ def limit_lines(lines, indices):
     return result
 
 
-def surefire_data(reports):
+def extract_surefire_test_results(reports):
     extracted = []
     for path, content in reports:
         if len(content) > 2_000_000:
@@ -156,21 +156,29 @@ def surefire_data(reports):
     return {"status": "available" if reports else "not_saved", "reports": extracted}
 
 
-def prepare(case):
-    lines = case["lines"]
+def prepare_v0(lines):
     head = list(range(min(FIRST_LINES, len(lines))))
     tail = list(reversed(range(max(0, len(lines) - LAST_LINES), len(lines))))
     v0_indices = limit_lines(lines, head + tail)
-    v0 = {"maven_log": numbered(lines, v0_indices),
-          "omitted_lines": len(lines) - len(v0_indices)}
 
+    v0 = {
+        "maven_log": numbered(lines, v0_indices),
+        "omitted_lines": len(lines) - len(v0_indices)
+    }
+
+    return v0, v0_indices
+
+
+def prepare_v1(lines, reports):
     errors = []
     tests = []
     traces = []
 
     for i, line in enumerate(lines):
-        if any(word in line for word in ["[ERROR]", "[FATAL]", "BUILD FAILURE",
-                                        "cannot find symbol", "Could not resolve"]):
+        if any(word in line for word in [
+            "[ERROR]", "[FATAL]", "BUILD FAILURE",
+            "cannot find symbol", "Could not resolve"
+        ]):
             errors.append(i)
 
         if (
@@ -197,14 +205,23 @@ def prepare(case):
             traces.append(i)
 
     anchors = sorted(set(errors + tests + traces))
-    context = sorted({j for i in anchors for j in range(max(0, i - 2), min(len(lines), i + 3))})
-    chosen = limit_lines(lines, errors + list(reversed(traces)) + tests + context)
+    context = sorted({
+        j
+        for i in anchors
+        for j in range(max(0, i - 2), min(len(lines), i + 3))
+    })
+
+    chosen = limit_lines(
+        lines,
+        errors + list(reversed(traces)) + tests + context
+    )
+
     v1 = {
         "maven_errors": numbered(lines, set(chosen) & set(errors)),
 
         "test_information": {
             "log_lines": numbered(lines, set(chosen) & set(tests)),
-            "surefire": surefire_data(case["reports"])
+            "surefire": extract_surefire_test_results(reports)
         },
 
         "project_stacktraces": numbered(
@@ -218,10 +235,20 @@ def prepare(case):
         "omitted_lines": len(lines) - len(chosen)
     }
 
+    return v1, chosen
+
+
+
+def prepare(case):
+    lines = case["lines"]
+    v0, v0_indices = prepare_v0(lines)
+    v1, chosen = prepare_v1(lines, case["reports"])
+
     v2 = v1.copy()
     v2["change_diff"] = case["diff"]
 
     variants = {}
+
     for name, data, indices in [
     ("v0", v0, v0_indices),
     ("v1", v1, chosen),
@@ -253,45 +280,44 @@ def prepare(case):
     return variants
 
 
-def validate(answer, case, request):
+def validate_answer_fields(parsed):
     problems = []
-    try:
-        def reject(value):
-            raise ValueError(f"Ungültige JSON-Zahl: {value}")
-        parsed = json.loads(answer, parse_constant=reject)
-    except (ValueError, TypeError):
-        return None, {"valid": False, "issues": ["Kein gültiges JSON"]}
-    
-    fields = {"error_class", "causal_file", "root_cause", "evidence_lines", "confidence",
-              "alternative_explanations", "suggested_fix"}
-    
-    if not isinstance(parsed, dict):
-        return parsed, {"valid": False, "issues": ["JSON-Objekt erwartet"]}
-    
+
+    fields = {
+        "error_class", "causal_file", "root_cause",
+        "evidence_lines", "confidence",
+        "alternative_explanations", "suggested_fix"
+    }
+
     if set(parsed) != fields:
         problems.append("Falsche JSON-Felder")
-    
+
     if parsed.get("error_class") not in ERROR_CLASSES:
         problems.append("Ungültige Fehlerklasse")
+
     confidence = parsed.get("confidence")
-    
     if type(confidence) not in (int, float) or not 0 <= confidence <= 1:
         problems.append("Konfidenz außerhalb 0–1")
-    
+
     if not isinstance(parsed.get("root_cause"), str) or not parsed["root_cause"].strip():
         problems.append("Ursache fehlt")
-    
+
     if not isinstance(parsed.get("suggested_fix"), str) or not parsed["suggested_fix"].strip():
         problems.append("Reparaturvorschlag fehlt")
-    
+
     if not isinstance(parsed.get("alternative_explanations"), list):
         problems.append("Alternativerklärungen sind keine Liste")
 
+    return problems
+
+def validate_causal_file(parsed, case):
+    problems = []
     file = parsed.get("causal_file")
+
     if file is not None:
         if not isinstance(file, str) or ".." in Path(file).parts:
             problems.append("Ungültiger Dateipfad")
-        
+
         else:
             normalized = file.replace("\\", "/")
             normalized = normalized.removeprefix("./")
@@ -306,6 +332,11 @@ def validate(answer, case, request):
             if not found:
                 problems.append("Genannte Datei nicht nachweisbar")
 
+    return problems
+
+
+def validate_log_evidence(parsed, case, request):
+    problems = []
     evidence = []
     citations = parsed.get("evidence_lines", [])
 
@@ -332,12 +363,54 @@ def validate(answer, case, request):
             if not valid:
                 problems.append("Logbeleg ist nicht nachweisbar")
 
+    return problems, evidence
+
+
+def parse_llm_answer(answer):
+    try:
+        def reject(value):
+            raise ValueError(f"Ungültige JSON-Zahl: {value}")
+
+        parsed = json.loads(answer, parse_constant=reject)
+
+    except (ValueError, TypeError):
+        return None, {
+            "valid": False,
+            "issues": ["Kein gültiges JSON"]
+        }
+
+    if not isinstance(parsed, dict):
+        return parsed, {
+            "valid": False,
+            "issues": ["JSON-Objekt erwartet"]
+        }
+
+    return parsed, None
+
+
+def validate(answer, case, request):
+    parsed, error = parse_llm_answer(answer)
+
+    if error is not None:
+        return parsed, error
+
+    problems = []
+    problems.extend(validate_answer_fields(parsed))
+    problems.extend(validate_causal_file(parsed, case))
+
+    evidence_problems, evidence = validate_log_evidence(
+        parsed, case, request
+    )
+    problems.extend(evidence_problems)
+
     return parsed, {
         "valid": not problems,
         "issues": problems,
         "evidence": evidence,
         "note": "Keine Bewertung der technischen Ursache gegen Ground Truth"
     }
+
+
 
 def save_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -394,11 +467,14 @@ def run_request(client, case, variant, request, repeat):
     return record
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Maven-Fehlerfälle mit einem LLM analysieren")
+def parse_arguments():
+    parser = argparse.ArgumentParser(
+        description="Maven-Fehlerfälle mit einem LLM analysieren"
+    )
     parser.add_argument("--case", help="z. B. compilation_001; sonst alle Fälle")
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--dry-run", action="store_true", help="Nur Prompts speichern")
+
     args = parser.parse_args()
 
     if args.repeats < 1:
@@ -407,53 +483,69 @@ def main():
     if git("branch", "--show-current").decode().strip() != "develop":
         parser.error("Bitte zuerst auf den Branch develop wechseln")
 
-    available = case_names()
+    available = get_benchmark_cases_from_branches()
     chosen = [args.case] if args.case else available
+
     if not chosen or any(name not in available for name in chosen):
         parser.error("Fehlerfall oder lokale benchmark-Branches nicht gefunden")
 
-    prepared = []
-    for name in chosen:
-        case = load_case(name)
-        prepared.append((case, prepare(case)))
+    return args, chosen, parser
 
-    output = REPO / "benchmark_daten/llm_ergebnisse"
 
-    if args.dry_run:
-        for case, variants in prepared:
-            for name, request in variants.items():
-                folder = output / case["id"] / "prepared"
-                path = folder / f"{name}_prompt.json"
-                if not path.exists():
-                    save_json(path, {
-                        "variant": name,
-                        "model": MODEL,
-                        "parameters": PARAMETERS,
-                        "prompt_version": PROMPT_VERSION,
-                        "commit": case["commit"],
-                        **request
-                    })
-                print(path.relative_to(REPO))
-        return
+def save_prepared_prompts(prepared, output):
+    for case, variants in prepared:
+        for name, request in variants.items():
+            folder = output / case["id"] / "prepared"
+            path = folder / f"{name}_prompt.json"
 
+            if not path.exists():
+                save_json(path, {
+                    "variant": name,
+                    "model": MODEL,
+                    "parameters": PARAMETERS,
+                    "prompt_version": PROMPT_VERSION,
+                    "commit": case["commit"],
+                    **request
+                })
+
+            print(path.relative_to(REPO))
+
+
+def execute_llm_requests(prepared, output, repeats, parser):
     key = os.environ.get("ACADEMIC_CLOUD_API_KEY")
+
     if not key:
         parser.error("ACADEMIC_CLOUD_API_KEY ist nicht gesetzt")
 
-    
-    client = OpenAI(api_key=key, base_url=API_URL, timeout=120, max_retries=0)
+    client = OpenAI(
+        api_key=key,
+        base_url=API_URL,
+        timeout=120,
+        max_retries=0
+    )
+
     last_request = None
 
     try:
         for case, variants in prepared:
             for variant, request in variants.items():
-                for repeat in range(1, args.repeats + 1):
-                    path = output / case["id"] / "results" / f"{variant}_run{repeat}.json"
+                for repeat in range(1, repeats + 1):
+                    path = (
+                        output
+                        / case["id"]
+                        / "results"
+                        / f"{variant}_run{repeat}.json"
+                    )
 
                     if path.exists():
                         old = json.loads(path.read_text(encoding="utf-8"))
+
                         if old.get("input_sha256") != request["input_sha256"]:
-                            raise ValueError(f"Andere Eingabe: {path}. Alte Ergebnisse nicht überschreiben")
+                            raise ValueError(
+                                f"Andere Eingabe: {path}. "
+                                "Alte Ergebnisse nicht überschreiben"
+                            )
+
                         print("Bereits gespeichert:", path.name)
                         continue
 
@@ -462,12 +554,30 @@ def main():
                         time.sleep(max(0, SECONDS_BETWEEN_REQUESTS - elapsed))
 
                     last_request = time.monotonic()
-                    record = run_request(client, case, variant, request, repeat)
+                    record = run_request(
+                        client, case, variant, request, repeat
+                    )
+
                     save_json(path, record)
                     print(case["id"], variant, repeat, record["status"])
-                    
+
     finally:
         client.close()
+
+def main():
+    args, chosen, parser = parse_arguments()
+    prepared = []
+    for name in chosen:
+        case = load_benchmark_case_from_git(name)
+        prepared.append((case, prepare(case)))
+
+    output = REPO / "benchmark_daten/llm_ergebnisse"
+
+    if args.dry_run:
+        save_prepared_prompts(prepared, output)
+        return
+
+    execute_llm_requests(prepared, output, args.repeats, parser)
 
 if __name__ == "__main__":
     main()
