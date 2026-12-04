@@ -2,9 +2,11 @@ import subprocess
 import json
 from collections import Counter
 from pathlib import Path
+import csv
 
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = REPO / "benchmark_daten" / "llm_ergebnisse"
+RATINGS = REPO / "benchmark_daten" / "auswertung" / "root_cause_ratings.csv"
 
 VARIANTS = ("v0", "v1", "v2")
 CLASSES = (
@@ -15,6 +17,15 @@ CLASSES = (
     "configuration",
 )
 
+
+
+RATING_VALUES = ("correct", "partial", "incorrect")
+HALLUCINATION_ISSUES = {
+    "Genannte Datei nicht nachweisbar",
+    "Kandidatendatei nicht nachweisbar",
+    "Logbeleg ist nicht nachweisbar",
+}
+
 def load_results():
     results = []
 
@@ -23,6 +34,37 @@ def load_results():
             results.append(json.load(file))
 
     return results
+
+def result_key(result):
+    return (str(result["case_id"]), str(result["variant"]), str(result["repeat"]))
+
+
+def load_ratings():
+    if not RATINGS.is_file():
+        raise FileNotFoundError(
+            f"Rating-Datei fehlt: {RATINGS}\n"
+            "Speichere die fertige CSV unter diesem Pfad."
+        )
+
+    ratings = {}
+    with RATINGS.open("r", encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file, delimiter=";")
+        required = {"case_id", "variant", "repeat", "rating"}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError(
+                f"CSV-Spalten fehlen: {', '.join(sorted(required - set(reader.fieldnames or [])))}"
+            )
+
+        for row_number, row in enumerate(reader, start=2):
+            key = result_key(row)
+            if key in ratings:
+                raise ValueError(f"Doppelter Rating-Schlüssel in CSV-Zeile {row_number}: {key}")
+            rating = (row["rating"] or "").strip().lower()
+            if rating and rating not in RATING_VALUES:
+                raise ValueError(f"Unbekanntes Rating in CSV-Zeile {row_number}: {rating!r}")
+            ratings[key] = rating
+    return ratings
+
 
 def load_ground_truth(case_id):
     path = f"benchmark_daten/fehlerfaelle/{case_id}/ground_truth.json"
@@ -111,28 +153,46 @@ def calculate_macro_f1(results, ground_truths):
     return sum(scores) / len(scores)
 
 
-def evaluate_variant(results, variant, ground_truths, project_files):
+def evaluate_variant(results, variant, ground_truths, project_files, ratings):
     selected = [r for r in results if r["variant"] == variant]
-
+    total = len(selected)
     statuses = Counter(r.get("status") for r in selected)
     valid = sum(
         1 for r in selected
-        if r.get("validation", {}).get("valid") is True
+        if (r.get("validation") or {}).get("valid") is True
     )
 
     issues = Counter()
+    hallucination_cases = 0
     for result in selected:
-        for issue in result.get("validation", {}).get("issues", []):
-            issues[issue] += 1
+        result_issues = (result.get("validation") or {}).get("issues") or []
+        issues.update(result_issues)
+        
+        if HALLUCINATION_ISSUES.intersection(result_issues):
+            hallucination_cases += 1
 
     correct_classes = 0
     top1_hits = 0
     top3_hits = 0
+    rating_counts = Counter()
+    missing_ratings = []
+    inconsistent_ratings = []
 
     for result in selected:
         case_id = result["case_id"]
         ground_truth = ground_truths[case_id]
         answer = result.get("parsed_answer")
+        key = result_key(result)
+        rating = ratings.get(key, "")
+
+        if key not in ratings:
+            missing_ratings.append(key)
+        if rating:
+            rating_counts[rating] += 1
+            if not isinstance(answer, dict) or not str(answer.get("root_cause") or "").strip():
+                inconsistent_ratings.append(key)
+        else:
+            rating_counts["unrated"] += 1
 
         if not isinstance(answer, dict):
             continue
@@ -141,20 +201,15 @@ def evaluate_variant(results, variant, ground_truths, project_files):
             correct_classes += 1
 
         expected_file = normalize_path(ground_truth["causal_file"])
-
         candidates = answer.get("candidate_files", [])
-
         if not isinstance(candidates, list):
             candidates = []
-
         resolved = [
             resolve_file(candidate, project_files[case_id])
             for candidate in candidates[:3]
         ]
-
         if resolved and resolved[0] == expected_file:
             top1_hits += 1
-
         if expected_file in resolved:
             top3_hits += 1
 
@@ -162,22 +217,14 @@ def evaluate_variant(results, variant, ground_truths, project_files):
         (r.get("usage") or {}).get("prompt_tokens") or 0
         for r in selected
     )
-
     completion_tokens = sum(
         (r.get("usage") or {}).get("completion_tokens") or 0
         for r in selected
     )
-
-    total = len(selected)
-
     accuracy = correct_classes / total if total else 0
     top1 = top1_hits / total if total else 0
     top3 = top3_hits / total if total else 0
-
-    macro_f1 = (
-        calculate_macro_f1(selected, ground_truths)
-        if selected else 0
-    )
+    macro_f1 = calculate_macro_f1(selected, ground_truths) if selected else 0
 
     print("Variante:", variant)
     print("Ergebnisse:", total)
@@ -185,19 +232,42 @@ def evaluate_variant(results, variant, ground_truths, project_files):
     print(f"API-Fehler: {statuses['api_error']}")
     print(f"Formal gültig: {valid}")
     print(f"Formal ungültig: {total - valid}")
-
     print(f"Accuracy: {accuracy:.3f} ({correct_classes}/{total})")
     print(f"Macro-F1: {macro_f1:.3f}")
     print(f"Top-1: {top1:.3f} ({top1_hits}/{total})")
     print(f"Top-3: {top3:.3f} ({top3_hits}/{total})")
-
     print(f"Prompt-Tokens: {prompt_tokens}")
     print(f"Completion-Tokens: {completion_tokens}")
     print(f"Tokens gesamt: {prompt_tokens + completion_tokens}")
-
     print("Validierungsprobleme:")
     for issue, count in sorted(issues.items()):
         print(f"  {issue}: {count}")
+
+    print("Ursachenbewertung:")
+    for rating in RATING_VALUES:
+        print(f"  {rating}: {rating_counts[rating]}")
+    print(f"  Ohne Rating: {rating_counts['unrated']}")
+    print(
+        "  Root-Cause-Accuracy (streng, correct / alle): "
+        f"{rating_counts['correct'] / total if total else 0:.3f} "
+        f"({rating_counts['correct']}/{total})"
+    )
+    rated = sum(rating_counts[r] for r in RATING_VALUES)
+    print(f"  Bewertete Ursachen: {rated}/{total}")
+    print(
+        "Halluzinationsindikator-Quote (alle Durchläufe): "
+        f"{hallucination_cases / total if total else 0:.3f} "
+        f"({hallucination_cases}/{total})"
+    )
+    if missing_ratings:
+        print(f"WARNUNG: {len(missing_ratings)} Durchläufe fehlen vollständig in der Rating-CSV:")
+        for key in missing_ratings:
+            print("  ", "/".join(key))
+    if inconsistent_ratings:
+        print(f"WARNUNG: {len(inconsistent_ratings)} Ratings ohne auswertbaren Ursachen-Text:")
+        for key in inconsistent_ratings:
+            print("  ", "/".join(key))
+    print()
 
 
 def show_comparison(case_id, results, ground_truths):
@@ -239,6 +309,18 @@ def main():
     if not results:
         return
 
+    ratings = load_ratings()
+    result_keys = [result_key(result) for result in results]
+    duplicate_result_keys = [key for key, count in Counter(result_keys).items() if count > 1]
+    
+    if duplicate_result_keys:
+        raise ValueError(f"Doppelte Ergebnis-Schlüssel: {duplicate_result_keys}")
+    extra_rating_keys = set(ratings) - set(result_keys)
+    
+    if extra_rating_keys:
+        print(f"WARNUNG: {len(extra_rating_keys)} CSV-Zeilen ohne Ergebnisdatei")
+
+
     case_ids = sorted({r["case_id"] for r in results})
 
     ground_truths = {
@@ -256,8 +338,9 @@ def main():
             results,
             variant,
             ground_truths,
-            project_files
+            project_files,
+            ratings
         )
-        
+
 if __name__ == "__main__":
     main()
