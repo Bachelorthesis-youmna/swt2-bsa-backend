@@ -220,10 +220,69 @@
     1102
   ],
   "input_sha256": "20d82e35328397c8976aaafe1099646b7083abe3533e4de9bb4bae6d7192d0e8",
-  "status": "api_error",
-  "api_error": {
-    "type": "APITimeoutError",
-    "http_status": null
+  "status": "completed",
+  "raw_answer": "{\n  \"error_class\": \"assertion\",\n  \"causal_file\": \"bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java\",\n  \"candidate_files\": [\n    \"bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java\",\n    \"bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java\"\n  ],\n  \"root_cause\": \"Die Assertion in LigaSlugUtilTest.toSlug_returnsLigaForNullOrBlank erwartet den Wert 'default', die Implementierung von LigaSlugUtil.toSlug liefert für null/blank jedoch 'liga'. Der Testname deutet darauf hin, dass 'liga' das gewünschte Verhalten ist, daher ist die Testassertion fehlerhaft.\",\n  \"evidence_lines\": [\n    {\n      \"line\": 1033,\n      \"text\": \"org.junit.ComparisonFailure: expected:<[default]> but was:<[liga]>\"\n    },\n    {\n      \"line\": 1036,\n      \"text\": \"\\tat de.bogenliga.application.common.utils.LigaSlugUtilTest.toSlug_returnsLigaForNullOrBlank(LigaSlugUtilTest.java:18)\"\n    },\n    {\n      \"line\": 1074,\n      \"text\": \"[ERROR]   LigaSlugUtilTest.toSlug_returnsLigaForNullOrBlank:18 expected:<[default]> but was:<[liga]>\"\n    }\n  ],\n  \"confidence\": 0.8,\n  \"alternative_explanations\": [\n    \"Die Produktionsmethode LigaSlugUtil.toSlug wurde geändert und liefert nun 'liga' statt des erwarteten 'default'; der Test ist dann veraltet.\"\n  ],\n  \"suggested_fix\": \"Korrigiere die Assertion in LigaSlugUtilTest.java Zeile 18 von 'default' auf 'liga', falls 'liga' das gewünschte Verhalten ist; andernfalls passe die Implementierung von LigaSlugUtil.toSlug an.\"\n}",
+  "parsed_answer": {
+    "error_class": "assertion",
+    "causal_file": "bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java",
+    "candidate_files": [
+      "bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java",
+      "bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java"
+    ],
+    "root_cause": "Die Assertion in LigaSlugUtilTest.toSlug_returnsLigaForNullOrBlank erwartet den Wert 'default', die Implementierung von LigaSlugUtil.toSlug liefert für null/blank jedoch 'liga'. Der Testname deutet darauf hin, dass 'liga' das gewünschte Verhalten ist, daher ist die Testassertion fehlerhaft.",
+    "evidence_lines": [
+      {
+        "line": 1033,
+        "text": "org.junit.ComparisonFailure: expected:<[default]> but was:<[liga]>"
+      },
+      {
+        "line": 1036,
+        "text": "\tat de.bogenliga.application.common.utils.LigaSlugUtilTest.toSlug_returnsLigaForNullOrBlank(LigaSlugUtilTest.java:18)"
+      },
+      {
+        "line": 1074,
+        "text": "[ERROR]   LigaSlugUtilTest.toSlug_returnsLigaForNullOrBlank:18 expected:<[default]> but was:<[liga]>"
+      }
+    ],
+    "confidence": 0.8,
+    "alternative_explanations": [
+      "Die Produktionsmethode LigaSlugUtil.toSlug wurde geändert und liefert nun 'liga' statt des erwarteten 'default'; der Test ist dann veraltet."
+    ],
+    "suggested_fix": "Korrigiere die Assertion in LigaSlugUtilTest.java Zeile 18 von 'default' auf 'liga', falls 'liga' das gewünschte Verhalten ist; andernfalls passe die Implementierung von LigaSlugUtil.toSlug an."
   },
-  "duration_seconds": 120.072
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidence": [
+      {
+        "line": 1033,
+        "valid": true
+      },
+      {
+        "line": 1036,
+        "valid": true
+      },
+      {
+        "line": 1074,
+        "valid": true
+      }
+    ],
+    "note": "Keine Bewertung der technischen Ursache gegen Ground Truth"
+  },
+  "usage": {
+    "completion_tokens": 3483,
+    "prompt_tokens": 9211,
+    "total_tokens": 12694,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 3026,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "model_returned": "deepseek-v4-flash-0731",
+  "duration_seconds": 27.653
 }

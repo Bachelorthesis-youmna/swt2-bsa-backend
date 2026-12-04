@@ -225,10 +225,86 @@
     10080
   ],
   "input_sha256": "a24a57237da8b99f930c9719c799e30492b61f96e8d5a18ab86b0887b9013d83",
-  "status": "api_error",
-  "api_error": {
-    "type": "APITimeoutError",
-    "http_status": null
+  "status": "completed",
+  "raw_answer": "{\n  \"error_class\": \"runtime\",\n  \"causal_file\": \"bogenliga-application/src/main/java/de/bogenliga/application/services/v1/download/DownloadService.java\",\n  \"candidate_files\": [\n    \"bogenliga-application/src/main/java/de/bogenliga/application/services/v1/download/DownloadService.java\",\n    \"bogenliga-application/src/test/java/de/bogenliga/application/services/v1/download/DownloadServiceTest.java\"\n  ],\n  \"root_cause\": \"In DownloadService.generateInputStream (Zeile 330) wird ein InputStream als GZIPInputStream gelesen. Der zugrunde liegende Datenstrom ist jedoch leer oder abgeschnitten, sodass der GZIP-Header nicht gelesen werden kann und eine EOFException ausgelöst wird. Diese Exception wird in den Download-Tests als 'Technical INTERNAL_ERROR: PDF download failed' weitergereicht.\",\n  \"evidence_lines\": [\n    {\n      \"line\": 9933,\n      \"text\": \"[ERROR]   DownloadServiceTest.downloadUebersichtPdf:184 » Technical INTERNAL_ERROR: PDF download failed\"\n    },\n    {\n      \"line\": 9934,\n      \"text\": \"java.io.EOFException\"\n    },\n    {\n      \"line\": 9940,\n      \"text\": \"\\tat de.bogenliga.application.services.v1.download.DownloadService.generateInputStream(DownloadService.java:330)\"\n    },\n    {\n      \"line\": 9941,\n      \"text\": \"\\tat de.bogenliga.application.services.v1.download.DownloadService.downloadUebersichtPdf(DownloadService.java:492)\"\n    },\n    {\n      \"line\": 9942,\n      \"text\": \"\\tat de.bogenliga.application.services.v1.download.DownloadServiceTest.downloadUebersichtPdf(DownloadServiceTest.java:184)\"\n    }\n  ],\n  \"confidence\": 0.8,\n  \"alternative_explanations\": [\n    \"Die Test-Mocks in DownloadServiceTest liefern für die PDF-Downloads einen leeren oder nicht gzip-komprimierten Body, sodass der Fehler nur in der Testumgebung auftritt.\",\n    \"Der aufgerufene Report-/PDF-Endpunkt antwortet in diesen Szenarien mit leerem Body (z.B. HTTP-Fehler ohne Inhalt), und DownloadService behandelt diesen Fall nicht.\"\n  ],\n  \"suggested_fix\": \"In DownloadService.generateInputStream vor dem GZIPInputStream prüfen, ob der InputStream Daten enthält und mit den GZIP-Magic-Bytes (0x1f 0x8b) beginnt; bei leerer oder ungültiger Antwort eine aussagekräftige Fehlermeldung werfen. Falls die Tests die Ursache sind, in DownloadServiceTest gültige gzip-komprimierte PDF-Fixtures bereitstellen.\"\n}",
+  "parsed_answer": {
+    "error_class": "runtime",
+    "causal_file": "bogenliga-application/src/main/java/de/bogenliga/application/services/v1/download/DownloadService.java",
+    "candidate_files": [
+      "bogenliga-application/src/main/java/de/bogenliga/application/services/v1/download/DownloadService.java",
+      "bogenliga-application/src/test/java/de/bogenliga/application/services/v1/download/DownloadServiceTest.java"
+    ],
+    "root_cause": "In DownloadService.generateInputStream (Zeile 330) wird ein InputStream als GZIPInputStream gelesen. Der zugrunde liegende Datenstrom ist jedoch leer oder abgeschnitten, sodass der GZIP-Header nicht gelesen werden kann und eine EOFException ausgelöst wird. Diese Exception wird in den Download-Tests als 'Technical INTERNAL_ERROR: PDF download failed' weitergereicht.",
+    "evidence_lines": [
+      {
+        "line": 9933,
+        "text": "[ERROR]   DownloadServiceTest.downloadUebersichtPdf:184 » Technical INTERNAL_ERROR: PDF download failed"
+      },
+      {
+        "line": 9934,
+        "text": "java.io.EOFException"
+      },
+      {
+        "line": 9940,
+        "text": "\tat de.bogenliga.application.services.v1.download.DownloadService.generateInputStream(DownloadService.java:330)"
+      },
+      {
+        "line": 9941,
+        "text": "\tat de.bogenliga.application.services.v1.download.DownloadService.downloadUebersichtPdf(DownloadService.java:492)"
+      },
+      {
+        "line": 9942,
+        "text": "\tat de.bogenliga.application.services.v1.download.DownloadServiceTest.downloadUebersichtPdf(DownloadServiceTest.java:184)"
+      }
+    ],
+    "confidence": 0.8,
+    "alternative_explanations": [
+      "Die Test-Mocks in DownloadServiceTest liefern für die PDF-Downloads einen leeren oder nicht gzip-komprimierten Body, sodass der Fehler nur in der Testumgebung auftritt.",
+      "Der aufgerufene Report-/PDF-Endpunkt antwortet in diesen Szenarien mit leerem Body (z.B. HTTP-Fehler ohne Inhalt), und DownloadService behandelt diesen Fall nicht."
+    ],
+    "suggested_fix": "In DownloadService.generateInputStream vor dem GZIPInputStream prüfen, ob der InputStream Daten enthält und mit den GZIP-Magic-Bytes (0x1f 0x8b) beginnt; bei leerer oder ungültiger Antwort eine aussagekräftige Fehlermeldung werfen. Falls die Tests die Ursache sind, in DownloadServiceTest gültige gzip-komprimierte PDF-Fixtures bereitstellen."
   },
-  "duration_seconds": 120.019
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidence": [
+      {
+        "line": 9933,
+        "valid": true
+      },
+      {
+        "line": 9934,
+        "valid": true
+      },
+      {
+        "line": 9940,
+        "valid": true
+      },
+      {
+        "line": 9941,
+        "valid": true
+      },
+      {
+        "line": 9942,
+        "valid": true
+      }
+    ],
+    "note": "Keine Bewertung der technischen Ursache gegen Ground Truth"
+  },
+  "usage": {
+    "completion_tokens": 3626,
+    "prompt_tokens": 8097,
+    "total_tokens": 11723,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 3008,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "model_returned": "deepseek-v4-flash-0731",
+  "duration_seconds": 43.079
 }

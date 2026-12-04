@@ -172,10 +172,70 @@
     5257
   ],
   "input_sha256": "0b5dd58c701a29e7c17b50c5542b0178c6629466d941f7b41ab4894541bdd2fd",
-  "status": "api_error",
-  "api_error": {
-    "type": "APITimeoutError",
-    "http_status": null
+  "status": "completed",
+  "raw_answer": "{\n  \"error_class\": \"runtime\",\n  \"causal_file\": \"bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java\",\n  \"candidate_files\": [\n    \"bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java\",\n    \"bogenliga-business-logic/src/test/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImplTest.java\"\n  ],\n  \"root_cause\": \"Beim Erzeugen des Meldezettel-PDFs wird in eine Datei unter dem relativen Pfad 'exports/meldezettel.pdf' geschrieben. Das Verzeichnis 'exports' existiert im Arbeitsverzeichnis des Surefire-Tests nicht, daher wirft der Dateizugriff eine FileNotFoundException. Die Tests schlagen fehl, weil der Code das Zielverzeichnis nicht vorher anlegt bzw. der Test es nicht bereitstellt.\",\n  \"evidence_lines\": [\n    {\n      \"line\": 5224,\n      \"text\": \"[ERROR]   MeldezettelComponentImplTest.getMeldezettelPDFasByteArray_4_Teams:191 » Technical INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)\"\n    },\n    {\n      \"line\": 5225,\n      \"text\": \"[ERROR]   MeldezettelComponentImplTest.getMeldezettelPDFasByteArray_6_Teams:145 » Technical INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)\"\n    },\n    {\n      \"line\": 5226,\n      \"text\": \"[ERROR]   MeldezettelComponentImplTest.getMeldezettelPDFasByteArray_8_Teams:101 » Technical INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)\"\n    }\n  ],\n  \"confidence\": 0.85,\n  \"alternative_explanations\": [\n    \"Das Verzeichnis 'exports' wird in der CI-Umgebung nicht angelegt, während es lokal vorhanden ist; dann wäre es eine umgebungsspezifische Konfigurationslücke.\",\n    \"Der Test erwartet, dass der Produktivcode das Verzeichnis selbst anlegt; falls diese Logik nur in einem anderen Ausführungspfad existiert, fehlt sie im getesteten Code.\"\n  ],\n  \"suggested_fix\": \"Vor dem Schreiben der PDF-Datei das Verzeichnis 'exports' mit Files.createDirectories(Paths.get(\\\"exports\\\")) anlegen oder den Ausgabepfad aus einer Konfiguration beziehen. Alternativ im Testsetup das Verzeichnis 'exports' im Arbeitsverzeichnis des Moduls anlegen.\"\n}",
+  "parsed_answer": {
+    "error_class": "runtime",
+    "causal_file": "bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java",
+    "candidate_files": [
+      "bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java",
+      "bogenliga-business-logic/src/test/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImplTest.java"
+    ],
+    "root_cause": "Beim Erzeugen des Meldezettel-PDFs wird in eine Datei unter dem relativen Pfad 'exports/meldezettel.pdf' geschrieben. Das Verzeichnis 'exports' existiert im Arbeitsverzeichnis des Surefire-Tests nicht, daher wirft der Dateizugriff eine FileNotFoundException. Die Tests schlagen fehl, weil der Code das Zielverzeichnis nicht vorher anlegt bzw. der Test es nicht bereitstellt.",
+    "evidence_lines": [
+      {
+        "line": 5224,
+        "text": "[ERROR]   MeldezettelComponentImplTest.getMeldezettelPDFasByteArray_4_Teams:191 » Technical INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)"
+      },
+      {
+        "line": 5225,
+        "text": "[ERROR]   MeldezettelComponentImplTest.getMeldezettelPDFasByteArray_6_Teams:145 » Technical INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)"
+      },
+      {
+        "line": 5226,
+        "text": "[ERROR]   MeldezettelComponentImplTest.getMeldezettelPDFasByteArray_8_Teams:101 » Technical INTERNAL_ERROR: Meldezettel PDF konnte nicht erstellt werden: java.io.FileNotFoundException: exports/meldezettel.pdf (No such file or directory)"
+      }
+    ],
+    "confidence": 0.85,
+    "alternative_explanations": [
+      "Das Verzeichnis 'exports' wird in der CI-Umgebung nicht angelegt, während es lokal vorhanden ist; dann wäre es eine umgebungsspezifische Konfigurationslücke.",
+      "Der Test erwartet, dass der Produktivcode das Verzeichnis selbst anlegt; falls diese Logik nur in einem anderen Ausführungspfad existiert, fehlt sie im getesteten Code."
+    ],
+    "suggested_fix": "Vor dem Schreiben der PDF-Datei das Verzeichnis 'exports' mit Files.createDirectories(Paths.get(\"exports\")) anlegen oder den Ausgabepfad aus einer Konfiguration beziehen. Alternativ im Testsetup das Verzeichnis 'exports' im Arbeitsverzeichnis des Moduls anlegen."
   },
-  "duration_seconds": 120.017
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidence": [
+      {
+        "line": 5224,
+        "valid": true
+      },
+      {
+        "line": 5225,
+        "valid": true
+      },
+      {
+        "line": 5226,
+        "valid": true
+      }
+    ],
+    "note": "Keine Bewertung der technischen Ursache gegen Ground Truth"
+  },
+  "usage": {
+    "completion_tokens": 3139,
+    "prompt_tokens": 8239,
+    "total_tokens": 11378,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 2475,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "model_returned": "deepseek-v4-flash-0731",
+  "duration_seconds": 26.58
 }
