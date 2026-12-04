@@ -247,11 +247,7 @@ def evaluate_variant(results, variant, ground_truths, project_files, ratings):
     for rating in RATING_VALUES:
         print(f"  {rating}: {rating_counts[rating]}")
     print(f"  Ohne Rating: {rating_counts['unrated']}")
-    print(
-        "  Root-Cause-Accuracy (streng, correct / alle): "
-        f"{rating_counts['correct'] / total if total else 0:.3f} "
-        f"({rating_counts['correct']}/{total})"
-    )
+    
     rated = sum(rating_counts[r] for r in RATING_VALUES)
     print(f"  Bewertete Ursachen: {rated}/{total}")
     print(
