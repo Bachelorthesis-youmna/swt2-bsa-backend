@@ -12,7 +12,7 @@ from openai import OpenAI
 REPO = Path(__file__).resolve().parent.parent
 MODEL = "deepseek-v4-flash-0731"
 API_URL = "https://chat-ai.academiccloud.de/v1"
-PARAMETERS = {"temperature": 0, "max_tokens": 8192,
+PARAMETERS = {"temperature": 0,
               "response_format": {"type": "json_object"}}
 ERROR_CLASSES = ("compilation", "assertion", "runtime", "dependency", "configuration", "unknown")
 CASE_PATTERN = r"(compilation|assertion|runtime|dependency|configuration)_[0-9]{3}"
@@ -569,7 +569,7 @@ def execute_llm_requests(prepared, output, repeats, parser):
     client = OpenAI(
         api_key=key,
         base_url=API_URL,
-        timeout=120,
+        timeout=300,
         max_retries=0
     )
 
