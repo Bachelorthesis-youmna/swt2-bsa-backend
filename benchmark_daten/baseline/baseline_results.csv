@@ -1,0 +1,16 @@
+﻿case_id;true_class;predicted_class;class_correct;true_file;predicted_file;file_correct
+assertion_001;assertion;assertion;True;bogenliga/bogenliga-common/src/test/java/de/bogenliga/application/common/utils/LigaSlugUtilTest.java;;False
+assertion_002;assertion;assertion;True;bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java;;False
+assertion_003;assertion;assertion;True;bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/validation/Preconditions.java;;False
+compilation_001;compilation;compilation;True;bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/time/DateProvider.java;src/main/java/de/bogenliga/application/common/time/DateProvider.java;True
+compilation_002;compilation;compilation;True;bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java;src/main/java/de/bogenliga/application/common/service/types/DataTransferObject.java;True
+compilation_003;compilation;compilation;True;bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java;src/main/java/de/bogenliga/application/common/utils/LigaSlugUtil.java;True
+configuration_001;configuration;compilation;False;bogenliga/bogenliga-common/pom.xml;;False
+configuration_002;configuration;unknown;False;bogenliga/bogenliga-common/pom.xml;;False
+configuration_003;configuration;configuration;True;bogenliga/bogenliga-common/pom.xml;;False
+dependency_001;dependency;dependency;True;bogenliga/bogenliga-common/pom.xml;;False
+dependency_002;dependency;unknown;False;bogenliga/bogenliga-common/pom.xml;;False
+dependency_003;dependency;compilation;False;bogenliga/bogenliga-application/pom.xml;src/main/java/de/bogenliga/application/springconfiguration/security/jsonwebtoken/JwtTokenProvider.java;False
+runtime_001;runtime;unknown;False;bogenliga/bogenliga-application/src/main/java/de/bogenliga/application/services/v1/download/DownloadService.java;;False
+runtime_002;runtime;assertion;False;bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/database/tx/PostgresqlTransactionManager.java;;False
+runtime_003;runtime;unknown;False;bogenliga/bogenliga-business-logic/src/main/java/de/bogenliga/application/business/meldezettel/impl/business/MeldezettelComponentImpl.java;;False
