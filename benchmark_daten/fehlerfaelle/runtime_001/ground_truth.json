@@ -5,7 +5,7 @@
   "test_class": "de.bogenliga.application.services.v1.download.DownloadServiceTest",
   "test_method": "downloadeinzelstatistikPdf",
   "root_cause": "In DownloadService.generateInputStream(byte[]) wird der normale Eingabestream durch einen GZIPInputStream ersetzt. Die Download-Daten werden damit irrtümlich als GZIP-komprimiert interpretiert, obwohl der bisherige Vertrag rohe PDF-Bytes vorsieht. Die unveränderten genannten Tests liefern über ihre gemockten PDF-Komponenten jeweils ein leeres Bytearray. Der GZIPInputStream liest bereits im Konstruktor einen GZIP-Header; wegen des sofortigen Streamendes entsteht dabei eine java.io.EOFException als Unterklasse von java.io.IOException. Es wird keine künstliche throw-new-IOException-Anweisung eingefügt und kein Dateipfad verwendet.",
-  "expected_error": "de.bogenliga.application.common.errorhandling.exception.TechnicalException: INTERNAL_ERROR: PDF download failed; zus?tzlich java.io.EOFException im eingebetteten Stacktrace",
+  "expected_error": "de.bogenliga.application.common.errorhandling.exception.TechnicalException: INTERNAL_ERROR: PDF download failed; zusätzlich java.io.EOFException im eingebetteten Stacktrace",
   "harmless_files": [
     "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/component/dao/DataAccessObject.java",
     "bogenliga/bogenliga-common/src/main/java/de/bogenliga/application/common/errorhandling/ErrorCategory.java"
