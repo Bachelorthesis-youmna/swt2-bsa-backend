@@ -150,12 +150,13 @@ def collect_reports(case_id):
             (output / "metadata.json").read_text(encoding="utf-8")
         )
 
-        print("Alter Exit-Code:", metadata["build_exit_code"])
+        print("Ursprünglicher Build erfolgreich:",
+            metadata["build_success"])
         print("Neuer Exit-Code:", result.returncode)
 
-        if result.returncode != metadata["build_exit_code"]:
+        if (result.returncode == 0) != metadata["build_success"]:
             raise RuntimeError(
-                f"Abweichender Build-Exit-Code bei {case_id}"
+                f"Abweichender Build-Status bei {case_id}"
             )
 
         count = 0
