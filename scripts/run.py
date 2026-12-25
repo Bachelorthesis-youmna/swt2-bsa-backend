@@ -96,7 +96,6 @@ def create_branch(case_id):
                     print("Zielpfad-Länge:", len(str(destination.resolve())))
                     raise
 
-                count += 1
 
     metadata = {
         "case_id": case_id,
@@ -181,7 +180,16 @@ def collect_reports(case_id):
                 if report.is_file() and report.suffix in (".xml", ".txt"):
                     destination = reports_output / module / report.name
                     destination.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(report, destination)
+                    try:
+                        shutil.copy2(report, destination)
+                    except OSError as error:
+                        print("Kopierfehler:", error, flush=True)
+                        print("Quelldatei:", report, flush=True)
+                        print("Zieldatei:", destination, flush=True)
+                        print("Quellpfad-Länge:", len(str(report)), flush=True)
+                        print("Zielpfad-Länge:", len(str(destination)), flush=True)
+                        raise
+
                     count += 1
 
         if count:
