@@ -197,7 +197,7 @@ def collect_reports(case_id):
 
         if count:
             relative = reports_output.relative_to(REPO)
-            git("add", "-f", "--", str(relative))
+            git("-c", "core.longpaths=true", "add", "-f", "--", relative.as_posix())
 
             changed = subprocess.run(
                 ["git", "diff", "--cached", "--quiet"],
