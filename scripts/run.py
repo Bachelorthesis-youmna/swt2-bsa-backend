@@ -152,6 +152,9 @@ def collect_reports(case_id):
             (output / "metadata.json").read_text(encoding="utf-8")
         )
 
+        print("Alter Exit-Code:", metadata["build_exit_code"])
+        print("Neuer Exit-Code:", result.returncode)
+
         if result.returncode != metadata["build_exit_code"]:
             raise RuntimeError(
                 f"Abweichender Build-Exit-Code bei {case_id}"
