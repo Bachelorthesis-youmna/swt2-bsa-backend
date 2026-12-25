@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.012" tests="43" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/bogenliga/bogenliga-business-logic/target/test-classes:/workspace/bogenliga/bogenliga-business-logic/target/classes:/workspace/bogenliga/bogenliga-common/target/classes:/root/.m2/repository/org/springframework/boot/spring-boot/2.0.4.RELEASE/spring-boot-2.0.4.RELEASE.jar:/root/.m2/repository/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar:/root/.m2/repository/org/postgresql/postgresql/42.2.4/postgresql-42.2.4.jar:/root/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar:/root/.m2/repository/commons-dbutils/commons-dbutils/1.6/commons-dbutils-1.6.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.7.11/byte-buddy-1.7.11.jar:/root/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/root/.m2/repository/org/jboss/aerogear/aerogear-otp-java/1.0.0/aerogear-otp-java-1.0.0.jar:/root/.m2/repository/com/itextpdf/barcodes/7.1.4/barcodes-7.1.4.jar:/root/.m2/repository/com/itextpdf/font-asian/7.1.4/font-asian-7.1.4.jar:/root/.m2/repository/com/itextpdf/forms/7.1.4/forms-7.1.4.jar:/root/.m2/repository/com/itextpdf/hyph/7.1.4/hyph-7.1.4.jar:/root/.m2/repository/com/itextpdf/io/7.1.4/io-7.1.4.jar:/root/.m2/repository/com/itextpdf/kernel/7.1.4/kernel-7.1.4.jar:/root/.m2/repository/com/itextpdf/layout/7.1.4/layout-7.1.4.jar:/root/.m2/repository/com/itextpdf/pdfa/7.1.4/pdfa-7.1.4.jar:/root/.m2/repository/com/itextpdf/sign/7.1.4/sign-7.1.4.jar:/root/.m2/repository/com/itextpdf/styled-xml-parser/7.1.4/styled-xml-parser-7.1.4.jar:/root/.m2/repository/com/itextpdf/svg/7.1.4/svg-7.1.4.jar:/root/.m2/repository/com/google/zxing/core/3.5.3/core-3.5.3.jar:/root/.m2/repository/com/google/zxing/javase/3.5.3/javase-3.5.3.jar:/root/.m2/repository/com/beust/jcommander/1.82/jcommander-1.82.jar:/root/.m2/repository/com/github/jai-imageio/jai-imageio-core/1.4.0/jai-imageio-core-1.4.0.jar:/root/.m2/repository/org/springframework/spring-context/5.0.8.RELEASE/spring-context-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-aop/5.0.8.RELEASE/spring-aop-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-beans/5.0.8.RELEASE/spring-beans-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-core/5.0.8.RELEASE/spring-core-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-jcl/5.0.8.RELEASE/spring-jcl-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-expression/5.0.8.RELEASE/spring-expression-5.0.8.RELEASE.jar:/root/.m2/repository/junit/junit/4.12/junit-4.12.jar:/root/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/root/.m2/repository/org/assertj/assertj-core/3.11.1/assertj-core-3.11.1.jar:/root/.m2/repository/org/mockito/mockito-core/2.23.4/mockito-core-2.23.4.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.7.11/byte-buddy-agent-1.7.11.jar:/root/.m2/repository/org/objenesis/objenesis/2.6/objenesis-2.6.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-test/2.0.4.RELEASE/spring-boot-starter-test-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter/2.0.4.RELEASE/spring-boot-starter-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/2.0.4.RELEASE/spring-boot-autoconfigure-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-logging/2.0.4.RELEASE/spring-boot-starter-logging-2.0.4.RELEASE.jar:/root/.m2/repository/ch/qos/logback/logback-classic/1.2.3/logback-classic-1.2.3.jar:/root/.m2/repository/ch/qos/logback/logback-core/1.2.3/logback-core-1.2.3.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.10.0/log4j-to-slf4j-2.10.0.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-api/2.10.0/log4j-api-2.10.0.jar:/root/.m2/repository/org/slf4j/jul-to-slf4j/1.7.25/jul-to-slf4j-1.7.25.jar:/root/.m2/repository/org/yaml/snakeyaml/1.19/snakeyaml-1.19.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test/2.0.4.RELEASE/spring-boot-test-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/2.0.4.RELEASE/spring-boot-test-autoconfigure-2.0.4.RELEASE.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/2.4.0/json-path-2.4.0.jar:/root/.m2/repository/net/minidev/json-smart/2.3/json-smart-2.3.jar:/root/.m2/repository/net/minidev/accessors-smart/1.2/accessors-smart-1.2.jar:/root/.m2/repository/org/ow2/asm/asm/5.0.4/asm-5.0.4.jar:/root/.m2/repository/org/hamcrest/hamcrest-library/1.3/hamcrest-library-1.3.jar:/root/.m2/repository/org/skyscreamer/jsonassert/1.5.0/jsonassert-1.5.0.jar:/root/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/root/.m2/repository/org/springframework/spring-test/5.0.8.RELEASE/spring-test-5.0.8.RELEASE.jar:/root/.m2/repository/org/xmlunit/xmlunit-core/2.5.1/xmlunit-core-2.5.1.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/8.5.32/tomcat-embed-core-8.5.32.jar:/root/.m2/repository/org/apache/tomcat/tomcat-annotations-api/8.5.32/tomcat-annotations-api-8.5.32.jar:/root/.m2/repository/org/springframework/security/spring-security-web/5.0.7.RELEASE/spring-security-web-5.0.7.RELEASE.jar:/root/.m2/repository/org/springframework/security/spring-security-core/5.0.7.RELEASE/spring-security-core-5.0.7.RELEASE.jar:/root/.m2/repository/org/springframework/spring-web/5.0.8.RELEASE/spring-web-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-security/2.0.4.RELEASE/spring-boot-starter-security-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/security/spring-security-config/5.0.7.RELEASE/spring-security-config-5.0.7.RELEASE.jar:/root/.m2/repository/javax/mail/mail/1.5.0-b01/mail-1.5.0-b01.jar:/root/.m2/repository/javax/activation/activation/1.1/activation-1.1.jar:/root/.m2/repository/org/jetbrains/annotations/26.1.0/annotations-26.1.0.jar:/root/.m2/repository/org/flywaydb/flyway-core/5.0.7/flyway-core-5.0.7.jar:/root/.m2/repository/org/aspectj/aspectjweaver/1.8.14/aspectjweaver-1.8.14.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="sun.font.fontmanager" value="sun.awt.X11FontManager"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/workspace/bogenliga/bogenliga-business-logic/target/surefire/surefirebooter-20261225172234016_17.jar /workspace/bogenliga/bogenliga-business-logic/target/surefire 2026-12-25T17-21-41_087-jvmRun1 surefire-20261225172234016_15tmp surefire_1-20261225172234016_16tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/bogenliga/bogenliga-business-logic/target/test-classes:/workspace/bogenliga/bogenliga-business-logic/target/classes:/workspace/bogenliga/bogenliga-common/target/classes:/root/.m2/repository/org/springframework/boot/spring-boot/2.0.4.RELEASE/spring-boot-2.0.4.RELEASE.jar:/root/.m2/repository/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar:/root/.m2/repository/org/postgresql/postgresql/42.2.4/postgresql-42.2.4.jar:/root/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar:/root/.m2/repository/commons-dbutils/commons-dbutils/1.6/commons-dbutils-1.6.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.7.11/byte-buddy-1.7.11.jar:/root/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/root/.m2/repository/org/jboss/aerogear/aerogear-otp-java/1.0.0/aerogear-otp-java-1.0.0.jar:/root/.m2/repository/com/itextpdf/barcodes/7.1.4/barcodes-7.1.4.jar:/root/.m2/repository/com/itextpdf/font-asian/7.1.4/font-asian-7.1.4.jar:/root/.m2/repository/com/itextpdf/forms/7.1.4/forms-7.1.4.jar:/root/.m2/repository/com/itextpdf/hyph/7.1.4/hyph-7.1.4.jar:/root/.m2/repository/com/itextpdf/io/7.1.4/io-7.1.4.jar:/root/.m2/repository/com/itextpdf/kernel/7.1.4/kernel-7.1.4.jar:/root/.m2/repository/com/itextpdf/layout/7.1.4/layout-7.1.4.jar:/root/.m2/repository/com/itextpdf/pdfa/7.1.4/pdfa-7.1.4.jar:/root/.m2/repository/com/itextpdf/sign/7.1.4/sign-7.1.4.jar:/root/.m2/repository/com/itextpdf/styled-xml-parser/7.1.4/styled-xml-parser-7.1.4.jar:/root/.m2/repository/com/itextpdf/svg/7.1.4/svg-7.1.4.jar:/root/.m2/repository/com/google/zxing/core/3.5.3/core-3.5.3.jar:/root/.m2/repository/com/google/zxing/javase/3.5.3/javase-3.5.3.jar:/root/.m2/repository/com/beust/jcommander/1.82/jcommander-1.82.jar:/root/.m2/repository/com/github/jai-imageio/jai-imageio-core/1.4.0/jai-imageio-core-1.4.0.jar:/root/.m2/repository/org/springframework/spring-context/5.0.8.RELEASE/spring-context-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-aop/5.0.8.RELEASE/spring-aop-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-beans/5.0.8.RELEASE/spring-beans-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-core/5.0.8.RELEASE/spring-core-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-jcl/5.0.8.RELEASE/spring-jcl-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/spring-expression/5.0.8.RELEASE/spring-expression-5.0.8.RELEASE.jar:/root/.m2/repository/junit/junit/4.12/junit-4.12.jar:/root/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/root/.m2/repository/org/assertj/assertj-core/3.11.1/assertj-core-3.11.1.jar:/root/.m2/repository/org/mockito/mockito-core/2.23.4/mockito-core-2.23.4.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.7.11/byte-buddy-agent-1.7.11.jar:/root/.m2/repository/org/objenesis/objenesis/2.6/objenesis-2.6.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-test/2.0.4.RELEASE/spring-boot-starter-test-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter/2.0.4.RELEASE/spring-boot-starter-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/2.0.4.RELEASE/spring-boot-autoconfigure-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-logging/2.0.4.RELEASE/spring-boot-starter-logging-2.0.4.RELEASE.jar:/root/.m2/repository/ch/qos/logback/logback-classic/1.2.3/logback-classic-1.2.3.jar:/root/.m2/repository/ch/qos/logback/logback-core/1.2.3/logback-core-1.2.3.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.10.0/log4j-to-slf4j-2.10.0.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-api/2.10.0/log4j-api-2.10.0.jar:/root/.m2/repository/org/slf4j/jul-to-slf4j/1.7.25/jul-to-slf4j-1.7.25.jar:/root/.m2/repository/org/yaml/snakeyaml/1.19/snakeyaml-1.19.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test/2.0.4.RELEASE/spring-boot-test-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/2.0.4.RELEASE/spring-boot-test-autoconfigure-2.0.4.RELEASE.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/2.4.0/json-path-2.4.0.jar:/root/.m2/repository/net/minidev/json-smart/2.3/json-smart-2.3.jar:/root/.m2/repository/net/minidev/accessors-smart/1.2/accessors-smart-1.2.jar:/root/.m2/repository/org/ow2/asm/asm/5.0.4/asm-5.0.4.jar:/root/.m2/repository/org/hamcrest/hamcrest-library/1.3/hamcrest-library-1.3.jar:/root/.m2/repository/org/skyscreamer/jsonassert/1.5.0/jsonassert-1.5.0.jar:/root/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/root/.m2/repository/org/springframework/spring-test/5.0.8.RELEASE/spring-test-5.0.8.RELEASE.jar:/root/.m2/repository/org/xmlunit/xmlunit-core/2.5.1/xmlunit-core-2.5.1.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/8.5.32/tomcat-embed-core-8.5.32.jar:/root/.m2/repository/org/apache/tomcat/tomcat-annotations-api/8.5.32/tomcat-annotations-api-8.5.32.jar:/root/.m2/repository/org/springframework/security/spring-security-web/5.0.7.RELEASE/spring-security-web-5.0.7.RELEASE.jar:/root/.m2/repository/org/springframework/security/spring-security-core/5.0.7.RELEASE/spring-security-core-5.0.7.RELEASE.jar:/root/.m2/repository/org/springframework/spring-web/5.0.8.RELEASE/spring-web-5.0.8.RELEASE.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-security/2.0.4.RELEASE/spring-boot-starter-security-2.0.4.RELEASE.jar:/root/.m2/repository/org/springframework/security/spring-security-config/5.0.7.RELEASE/spring-security-config-5.0.7.RELEASE.jar:/root/.m2/repository/javax/mail/mail/1.5.0-b01/mail-1.5.0-b01.jar:/root/.m2/repository/javax/activation/activation/1.1/activation-1.1.jar:/root/.m2/repository/org/jetbrains/annotations/26.1.0/annotations-26.1.0.jar:/root/.m2/repository/org/flywaydb/flyway-core/5.0.7/flyway-core-5.0.7.jar:/root/.m2/repository/org/aspectj/aspectjweaver/1.8.14/aspectjweaver-1.8.14.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/bogenliga/bogenliga-business-logic"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/workspace/bogenliga/bogenliga-business-logic/target/surefire/surefirebooter-20261225172234016_17.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.20.1+1"/>
+    <property name="user.name" value="root"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="5.15.167.4-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.20.1+1"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.20.1"/>
+    <property name="user.dir" value="/workspace/bogenliga/bogenliga-business-logic"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.20.1+1"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="getStatus_swallowsException_whenMatchComponentThrows" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.175 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.176 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - Match Nummern konnten nicht geladen werden: simulated DB failure
+17:22:52.176 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.176 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.176 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+17:22:52.197 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - Could not load own team Scheibennummer for matchId=200
+java.lang.RuntimeException: simulated DB failure
+	at de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl.getStatus(TabletSchusszettelComponentImpl.java:142)
+	at de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest.getStatus_swallowsException_whenMatchComponentThrows(TabletSchusszettelComponentImplTest.java:456)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.mockito.internal.runners.DefaultInternalRunner$1.run(DefaultInternalRunner.java:79)
+	at org.mockito.internal.runners.DefaultInternalRunner.run(DefaultInternalRunner.java:85)
+	at org.mockito.internal.runners.StrictRunner.run(StrictRunner.java:39)
+	at org.mockito.junit.MockitoJUnitRunner.run(MockitoJUnitRunner.java:163)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]></system-out>
+  </testcase>
+  <testcase name="OVER80" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="isValidToken_nullToken_returnsFalseWithoutCallingDao" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="isValidToken_validSession_returnsTrue" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="getStatus_matchNumberConversionSucceeds_convertsLongToInt" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.200 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.201 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.201 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.201 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_matchEndeState_triggersProgression" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.201 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.201 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.MatchEnde - MATCH_ENDE progression evaluation for team 100 - match 200 completed
+17:22:52.201 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Successfully persisted session for team 100 - Status: WETTKAMPF_ENDE Match: 200 Passe: 1 Opponent: 101
+17:22:52.201 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - SessionRuntime updated session 100 status to WETTKAMPF_ENDE
+17:22:52.201 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - StateContext delegated status update to SessionRuntime for team 100
+17:22:52.201 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.MatchEnde - Competition ended for team 100 - no more matches available
+17:22:52.201 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - GET request triggered state advancement for team 100 from MATCH_ENDE to next match
+17:22:52.202 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.202 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.202 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.WettkampfEnde - Processing 0 matches for team 100 in wettkampf 50
+17:22:52.202 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.WettkampfEnde - Prepared WETTKAMPF_ENDE data with 0 completed matches for team 100
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_matchNotFound_setsNullAndLogsWarning" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.202 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.202 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.202 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.202 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_invalidToken_returnsNotAllowed" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="handleOpponentSynchronization_errorInEvaluation_logsWarning" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.001">
+    <system-out><![CDATA[17:22:52.204 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INTERNAL_ERROR: Failed to process score submission
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_validToken_returnsStatus" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.204 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.204 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.204 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.205 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_keepsScheibennummerNull_whenMatchComponentReturnsNull" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.205 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.205 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.205 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.206 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_matchComponentThrowsException_setsNullAndLogsWarning" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.206 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INTERNAL_ERROR: DB error
+17:22:52.206 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.206 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - Match Nummern konnten nicht geladen werden: INTERNAL_ERROR: DB error
+17:22:52.206 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.206 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.207 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+17:22:52.207 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - Could not load own team Scheibennummer for matchId=200
+de.bogenliga.application.common.errorhandling.exception.BusinessException: INTERNAL_ERROR: DB error
+	at de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl.getStatus(TabletSchusszettelComponentImpl.java:142)
+	at de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest.getStatus_matchComponentThrowsException_setsNullAndLogsWarning(TabletSchusszettelComponentImplTest.java:643)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.mockito.internal.runners.DefaultInternalRunner$1.run(DefaultInternalRunner.java:79)
+	at org.mockito.internal.runners.DefaultInternalRunner.run(DefaultInternalRunner.java:85)
+	at org.mockito.internal.runners.StrictRunner.run(StrictRunner.java:39)
+	at org.mockito.junit.MockitoJUnitRunner.run(MockitoJUnitRunner.java:163)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_warteState_triggersEvaluation" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.001">
+    <system-out><![CDATA[17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.208 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.Warte - WARTE state evaluation for team 100 (passe 1) with opponent 100 (status: WARTE, passe: 1)
+17:22:52.208 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.Warte - Both teams in WARTE and synchronized - progressing both team 100 and opponent 100
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Successfully persisted session for team 100 - Status: WARTE Match: 200 Passe: 2 Opponent: 101
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - SessionRuntime updated session 100 passe to 2
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - StateContext delegated passe number update to SessionRuntime for team 100
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Successfully persisted session for team 100 - Status: SATZEINGABE Match: 200 Passe: 2 Opponent: 101
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - SessionRuntime updated session 100 status to SATZEINGABE
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - StateContext delegated status update to SessionRuntime for team 100
+17:22:52.208 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.Warte - Advanced team 100 to passe 2 - Both teams ready for progression
+17:22:52.208 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.Warte - Cannot force advancement for opponent team 100 - not in WARTE state (current state: SATZEINGABE)
+17:22:52.208 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.domain.states.Warte - Progression results: current team 100 = true, opponent team 100 = false
+17:22:52.208 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.208 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.208 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Satzeingabe - Prepared SATZEINGABE data: 0 registered shooters, 0 available for scoring
+]]></system-out>
+  </testcase>
+  <testcase name="handleOpponentSynchronisationTesting" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="submitSatz_validInput_processesSatz" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.210 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Score submission validation failed
+]]></system-out>
+  </testcase>
+  <testcase name="enrichResponseByState_errorInStateData_usesEmptyLists" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.211 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.211 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.211 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.211 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_matchNrIsNull_setsNullInDTO" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.212 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.212 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.212 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.213 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_nullToken_returnsNotAllowed" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="getStatus_invokesMatchComponentForOwnTeam_whenMatchIdPresent" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.001">
+    <system-out><![CDATA[17:22:52.214 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.214 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.214 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.214 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="submitSchuetzen_invalidToken_throwsException" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.215 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - NO_PERMISSION_ERROR: Invalid or expired token
+]]></system-out>
+  </testcase>
+  <testcase name="submitSchuetzen_nullInput_throwsException" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.216 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Invalid registration data
+]]></system-out>
+  </testcase>
+  <testcase name="submitSatz_invalidToken_throwsException" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.217 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - NO_PERMISSION_ERROR: Invalid or expired token
+]]></system-out>
+  </testcase>
+  <testcase name="convertSessionStatus_invalidStatus_throwsException" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.218 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.218 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Unknown session status: INVALID_STATUS
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_matchIdIsZero_setsNullInDTO" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.219 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.219 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 0
+17:22:52.219 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.219 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_keepsScheibennummerNull_whenOwnMatchHasNoScheibe" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.220 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.220 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.220 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.220 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_teamNameResolution_fallsBackOnError" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.006">
+    <system-out><![CDATA[17:22:52.221 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.221 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.221 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.221 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="updateMatchScoresAfterSetCompletion_opponentPassesViaOwnMatchRow_matchEndsAtSixSatzpunkte" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.002">
+    <system-out><![CDATA[17:22:52.235 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - Team 100 won match 200 with 6 satzpunkte
+17:22:52.235 [main] INFO de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImpl - Match scores updated: Team 100 = 6 satzpunkte, Opponent 101 = 0 satzpunkte
+]]></system-out>
+  </testcase>
+  <testcase name="updateMatchScoresAfterSetCompletion_calculatesScoresCorrectly" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.236 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Score submission validation failed
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_mapsOwnTeamScheibennummer_whenMatchAvailable" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.236 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.236 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.237 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.237 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="handleOpponentSynchronization_warteState_evaluatesOpponent" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.237 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INTERNAL_ERROR: Failed to process score submission
+]]></system-out>
+  </testcase>
+  <testcase name="isValidToken_emptyToken_returnsFalseWithoutCallingDao" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="getStatus_emptyToken_returnsNotAllowed" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="updateMatchScoresAfterSetCompletion_errorInCalculation_continuesGracefully" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.254 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Score submission validation failed
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_matchIdIsNegative_setsNullInDTO" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.254 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.254 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match -1
+17:22:52.254 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.254 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="submitSchuetzen_nullShooters_throwsException" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.256 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Invalid registration data
+]]></system-out>
+  </testcase>
+  <testcase name="convertSessionStatus_validStatus_returnsEnum" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.256 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.256 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.256 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.256 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="applyStateDataToResult_allFields_appliesCorrectly" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.257 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.257 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.257 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.257 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="calculateSetScore_sumsAllArrows" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.258 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Score submission validation failed
+]]></system-out>
+  </testcase>
+  <testcase name="justGetMeOver80GodDamn" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="isValidToken_noMatchingSession_returnsFalse" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0"/>
+  <testcase name="submitSchuetzen_validInput_succeeds" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.001">
+    <system-out><![CDATA[17:22:52.260 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Shooter 1 is not a valid deployed member of team 100
+17:22:52.260 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Shooter registration validation failed: INVALID_ARGUMENT_ERROR: Shooter 1 is not a valid deployed member of team 100
+17:22:52.260 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INVALID_ARGUMENT_ERROR: Shooter registration validation failed
+]]></system-out>
+  </testcase>
+  <testcase name="getStatus_loadsAndSetsMatchNumber_successfully" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.262 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.SessionRuntime - Session check skipped - teams now progress independently for team 100
+17:22:52.262 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - No opponent match ID found for current match 200
+17:22:52.262 [main] WARN de.bogenliga.application.business.schusszettel.impl.business.domain.states.StateContext - Could not build wettkampf info for wettkampfId 50: Cannot invoke "de.bogenliga.application.business.wettkampf.api.types.WettkampfDO.getWettkampfVeranstaltungsId()" because "wettkampf" is null
+17:22:52.262 [main] DEBUG de.bogenliga.application.business.schusszettel.impl.business.domain.states.Schuetzenmeldung - Prepared SCHUETZENMELDUNG data: 0 deployed shooters available
+]]></system-out>
+  </testcase>
+  <testcase name="handleOpponentSynchronization_noOpponent_continuesGracefully" classname="de.bogenliga.application.business.schusszettel.impl.business.TabletSchusszettelComponentImplTest" time="0.0">
+    <system-out><![CDATA[17:22:52.264 [main] DEBUG de.bogenliga.application.common.errorhandling.exception.CoreException - INTERNAL_ERROR: Failed to process score submission
+]]></system-out>
+  </testcase>
+</testsuite>
