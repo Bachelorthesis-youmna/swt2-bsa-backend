@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: de.bogenliga.application.springconfiguration.security.jsonwebtoken.JwtTokenProviderTest
+-------------------------------------------------------------------------------
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.739 s -- in de.bogenliga.application.springconfiguration.security.jsonwebtoken.JwtTokenProviderTest

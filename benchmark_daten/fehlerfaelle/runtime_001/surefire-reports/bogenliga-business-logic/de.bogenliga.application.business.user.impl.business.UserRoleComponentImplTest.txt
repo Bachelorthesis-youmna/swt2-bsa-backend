@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: de.bogenliga.application.business.user.impl.business.UserRoleComponentImplTest
+-------------------------------------------------------------------------------
+Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.135 s -- in de.bogenliga.application.business.user.impl.business.UserRoleComponentImplTest
