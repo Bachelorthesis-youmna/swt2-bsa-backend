@@ -143,9 +143,7 @@ def collect_reports(case_id):
 
         result = subprocess.run(
             command,
-            cwd=REPO,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
+            cwd=REPO
         )
 
         metadata = json.loads(
