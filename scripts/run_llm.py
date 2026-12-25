@@ -110,9 +110,28 @@ def limit_lines(lines, indices):
     return result
 
 
+def has_failures(report):
+    path, content = report
+
+    if not path.endswith(".xml"):
+        return False
+
+    try:
+        root = ET.fromstring(content)
+        return any(
+            entry.tag in ("failure", "error")
+            for test in root.iter("testcase")
+            for entry in test
+        )
+    except ET.ParseError:
+        return False
+
+
 def extract_surefire_test_results(reports):
     extracted = []
-    for path, content in reports:
+    sorted_reports = sorted(reports, key=lambda report: not has_failures(report))
+
+    for path, content in sorted_reports:
         if len(content) > 2_000_000:
             continue
 
@@ -130,7 +149,7 @@ def extract_surefire_test_results(reports):
                             test_name = test.get("name")
                             class_name = test.get("classname")
                             error_type = entry.get("type")
-                            error_message = entry.get("message")
+                            error_message = (entry.get("message") or "")[:300]
 
                             trace_lines = []
 
@@ -138,7 +157,7 @@ def extract_surefire_test_results(reports):
                                 if not line.lstrip().startswith("at ") or PROJECT_PACKAGE in line:
                                     trace_lines.append(line)
 
-                            trace = "\n".join(trace_lines)[:4000]
+                            trace = "\n".join(trace_lines)[:200]
 
                             failed.append({
                                 "test": test_name,
@@ -154,11 +173,27 @@ def extract_surefire_test_results(reports):
                 }
             else:
                 value = {"report": Path(path).name, "text": content[:4000]}
+
+            if path.endswith(".xml") and failed:
+                for test in failed:
+                    item = {
+                        "report": Path(path).name,
+                        "failed_tests": [test]
+                    }
+
+                    if len(json.dumps(extracted + [item], ensure_ascii=False)) <= MAX_REPORT_CHARS:
+                        extracted.append(item)
+
+                continue
+
             if len(json.dumps(extracted + [value], ensure_ascii=False)) > MAX_REPORT_CHARS:
-                break
+                continue
+
             extracted.append(value)
+
         except ET.ParseError:
             continue
+
     return {"status": "available" if reports else "not_saved", "reports": extracted}
 
 
