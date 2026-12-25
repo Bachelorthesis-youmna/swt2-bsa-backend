@@ -181,7 +181,10 @@ def collect_reports(case_id):
                     destination = reports_output / module / report.name
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     try:
-                        shutil.copy2(report, destination)
+                        shutil.copyfile(
+                            "\\\\?\\" + str(report.resolve()),
+                            "\\\\?\\" + str(destination.resolve())
+                        )
                     except OSError as error:
                         print("Kopierfehler:", error, flush=True)
                         print("Quelldatei:", report, flush=True)
