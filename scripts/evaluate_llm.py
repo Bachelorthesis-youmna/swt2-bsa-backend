@@ -302,70 +302,6 @@ def show_comparison(case_id, results, ground_truths):
         print("Formal gültig:", result.get("validation", {}).get("valid"))
 
 
-def evaluate_error_classes(results, ground_truths, project_files, ratings):
-    print("\n ERGEBNISSE NACH FEHLERKLASSEN \n")
-
-    for error_class in CLASSES:
-        print("Fehlerklasse:", error_class)
-
-        for variant in VARIANTS:
-            selected = [
-                r for r in results
-                if r["variant"] == variant
-                and r.get("status") == "completed"
-                and isinstance(r.get("parsed_answer"), dict)
-                and ground_truths[r["case_id"]]["error_class"] == error_class
-            ]
-
-            total = len(selected)
-            correct_classes = 0
-            top1_hits = 0
-            top3_hits = 0
-            rating_counts = Counter()
-
-            for result in selected:
-                case_id = result["case_id"]
-                answer = result["parsed_answer"]
-                ground_truth = ground_truths[case_id]
-
-                if answer.get("error_class") == error_class:
-                    correct_classes += 1
-
-                expected_file = normalize_path(ground_truth["causal_file"])
-                candidates = answer.get("candidate_files", [])
-
-                if not isinstance(candidates, list):
-                    candidates = []
-
-                resolved = [
-                    resolve_file(candidate, project_files[case_id])
-                    for candidate in candidates[:3]
-                ]
-
-                if resolved and resolved[0] == expected_file:
-                    top1_hits += 1
-
-                if expected_file in resolved:
-                    top3_hits += 1
-
-                rating = ratings.get(result_key(result), "")
-                rating_counts[rating or "unrated"] += 1
-
-            accuracy = correct_classes / total if total else 0
-            top1 = top1_hits / total if total else 0
-            top3 = top3_hits / total if total else 0
-
-            print(
-                f"  {variant}: "
-                f"Accuracy={accuracy:.3f} ({correct_classes}/{total}), "
-                f"Top-1={top1:.3f}, "
-                f"Top-3={top3:.3f}, "
-                f"correct={rating_counts['correct']}, "
-                f"partial={rating_counts['partial']}, "
-                f"incorrect={rating_counts['incorrect']}, "
-                f"unrated={rating_counts['unrated']}"
-            )
-
 
 
 def main():
@@ -417,13 +353,6 @@ def main():
                     ratings,
                     repeat=repeat
                 )
-                
-    evaluate_error_classes(
-        results,
-        ground_truths,
-        project_files,
-        ratings
-    )
 
 if __name__ == "__main__":
     main()
